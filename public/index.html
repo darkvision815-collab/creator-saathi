@@ -1,0 +1,3037 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Saathi AI — Vision 7</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <link id="hljsTheme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+
+    /* === Offline Preflight Reset (replaces Tailwind CDN) === */
+    *, ::before, ::after { box-sizing: border-box; border: 0 solid var(--line); }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+    h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
+    p { margin: 0; }
+    button, input, optgroup, select, textarea {
+      font-family: inherit; font-size: 100%; font-weight: inherit;
+      line-height: inherit; color: inherit; margin: 0; padding: 0;
+    }
+    button, [role="button"] { cursor: pointer; background-color: transparent; background-image: none; }
+    button:disabled { cursor: default; }
+    img, svg, video, canvas { display: block; max-width: 100%; }
+    input, select, textarea { background-color: transparent; }
+    a { color: inherit; text-decoration: inherit; }
+
+    /* === Layout & Display === */
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline { display: inline; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+
+    .relative { position: relative; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .top-\[42\%\] { top: 42%; }
+    .right-0 { right: 0; }
+    .bottom-24 { bottom: 6rem; }
+    .left-0 { left: 0; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+
+    .z-10 { z-index: 10; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .z-\[60\] { z-index: 60; }
+
+    /* === Flexbox & Grid === */
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-6 { gap: 1.5rem; }
+
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+
+    /* === Sizing === */
+    .w-px { width: 1px; }
+    .w-2 { width: 0.5rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-4 { width: 1rem; }
+    .w-8 { width: 2rem; }
+    .w-9 { width: 2.25rem; }
+    .w-16 { width: 4rem; }
+    .w-28 { width: 7rem; }
+    .w-72 { width: 18rem; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-\[88\%\] { max-width: 88%; }
+    .max-w-full { max-width: 100%; }
+
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-3 { height: 0.75rem; }
+    .h-4 { height: 1rem; }
+    .h-8 { height: 2rem; }
+    .h-9 { height: 2.25rem; }
+    .h-14 { height: 3.5rem; }
+    .h-16 { height: 4rem; }
+    .h-auto { height: auto; }
+    .h-full { height: 100%; }
+    .h-\[100dvh\] { height: 100dvh; }
+    .max-h-40 { max-height: 10rem; }
+    .max-h-\[88dvh\] { max-height: 88dvh; }
+    .max-h-\[90dvh\] { max-height: 90dvh; }
+    .max-h-\[92dvh\] { max-height: 92dvh; }
+
+    /* === Spacing === */
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.2 { padding-top: 0.05rem; padding-bottom: 0.05rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-\[38vh\] { padding-top: 38vh; padding-bottom: 38vh; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-2\.5 { padding-top: 0.625rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pr-0\.5 { padding-right: 0.125rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-1\.5 { padding-bottom: 0.375rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+
+    .mx-1 { margin-left: 0.25rem; margin-right: 0.25rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .ml-auto { margin-left: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+
+    /* === Typography === */
+    .text-\[10px\] { font-size: 10px; line-height: 1.4; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.45; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .text-5xl { font-size: 3rem; line-height: 1; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .italic { font-style: italic; }
+    .uppercase { text-transform: uppercase; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .leading-tight { line-height: 1.25; }
+    .leading-relaxed { line-height: 1.625; }
+    .leading-\[1\.7\] { line-height: 1.7; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-pre-wrap { white-space: pre-wrap; }
+    .line-through { text-decoration-line: line-through; }
+    .line-clamp-2 {
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    /* === Colors === */
+    .text-white { color: #ffffff; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-amber-400 { color: #fbbf24; }
+    .text-emerald-400 { color: #34d399; }
+    .text-red-400 { color: #f87171; }
+    .text-pink-400 { color: #f472b6; }
+    .text-purple-300 { color: #d8b4fe; }
+    .text-blue-400 { color: #60a5fa; }
+
+    .bg-transparent { background-color: transparent; }
+    .bg-\[\#050608\] { background-color: #050608; }
+    .bg-\[\#0c0e14\] { background-color: #0c0e14; }
+    .bg-\[\#0c0e14\]\/80 { background-color: rgba(12, 14, 20, 0.8); }
+    .bg-black\/30 { background-color: rgba(0, 0, 0, 0.3); }
+    .bg-black\/60 { background-color: rgba(0, 0, 0, 0.6); }
+    .bg-black\/70 { background-color: rgba(0, 0, 0, 0.7); }
+    .bg-white\/10 { background-color: rgba(255, 255, 255, 0.1); }
+    .bg-white\/15 { background-color: rgba(255, 255, 255, 0.15); }
+    .bg-amber-500 { background-color: #f59e0b; }
+    .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1); }
+    .bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.15); }
+    .bg-emerald-500 { background-color: #10b981; }
+    .bg-emerald-500\/10 { background-color: rgba(16, 185, 129, 0.1); }
+    .bg-emerald-500\/15 { background-color: rgba(16, 185, 129, 0.15); }
+    .bg-red-500 { background-color: #ef4444; }
+    .bg-red-500\/10 { background-color: rgba(239, 68, 68, 0.1); }
+    .bg-red-500\/90 { background-color: rgba(239, 68, 68, 0.9); }
+    .bg-pink-500\/15 { background-color: rgba(236, 72, 153, 0.15); }
+    .bg-purple-500\/15 { background-color: rgba(168, 85, 247, 0.15); }
+    .bg-purple-600\/40 { background-color: rgba(147, 51, 234, 0.4); }
+    .bg-blue-500\/15 { background-color: rgba(59, 130, 246, 0.15); }
+
+    /* === Borders & Radius === */
+    .border { border-width: 1px; border-style: solid; border-color: var(--line); }
+    .border-t { border-top-width: 1px; border-top-style: solid; border-top-color: var(--line); }
+    .border-r { border-right-width: 1px; border-right-style: solid; border-right-color: var(--line); }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: var(--line); }
+    .border-line { border-color: var(--line); }
+    .border-\[var\(--accent\)\] { border-color: var(--accent); }
+    .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
+    .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.4); }
+    .border-emerald-500\/30 { border-color: rgba(16, 185, 129, 0.3); }
+    .border-emerald-500\/40 { border-color: rgba(16, 185, 129, 0.4); }
+    .border-red-500\/40 { border-color: rgba(239, 68, 68, 0.4); }
+    .border-purple-500\/25 { border-color: rgba(168, 85, 247, 0.25); }
+    .border-purple-500\/30 { border-color: rgba(168, 85, 247, 0.3); }
+    .border-blue-500\/30 { border-color: rgba(59, 130, 246, 0.3); }
+    .border-white\/10 { border-color: rgba(255, 255, 255, 0.1); }
+    .border-white\/15 { border-color: rgba(255, 255, 255, 0.15); }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-tr-sm { border-top-right-radius: 0.125rem; }
+
+    /* === Effects & Misc === */
+    .opacity-0 { opacity: 0; }
+    .opacity-60 { opacity: 0.6; }
+    .opacity-70 { opacity: 0.7; }
+    .opacity-75 { opacity: 0.75; }
+    .opacity-80 { opacity: 0.8; }
+    .shadow { box-shadow: 0 1px 3px 0 rgba(0,0,0,0.2), 0 1px 2px -1px rgba(0,0,0,0.2); }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.12); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.22), 0 2px 4px -2px rgba(0,0,0,0.18); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.28), 0 4px 6px -4px rgba(0,0,0,0.22); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.55); }
+    .backdrop-blur-\[1px\] { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .scroll-smooth { scroll-behavior: smooth; }
+    .resize-none { resize: none; }
+    .outline-none { outline: 2px solid transparent; outline-offset: 2px; }
+    .object-cover { object-fit: cover; }
+    .cursor-pointer { cursor: pointer; }
+    .pointer-events-none { pointer-events: none; }
+    .select-text { user-select: text; }
+    .accent-purple-500 { accent-color: #a855f7; }
+
+    .transition { transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1); }
+    .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 0.15s; }
+    .transition-opacity { transition-property: opacity; transition-duration: 0.2s; }
+    .duration-100 { transition-duration: 100ms; }
+    .duration-200 { transition-duration: 200ms; }
+    .animate-pulse { animation: cs-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes cs-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    /* === Interactive States === */
+    .hover\:bg-red-500:hover { background-color: #ef4444; }
+    .hover\:bg-red-500\/10:hover { background-color: rgba(239, 68, 68, 0.1); }
+    .hover\:bg-red-600:hover { background-color: #dc2626; }
+    .hover\:bg-white\/10:hover { background-color: rgba(255, 255, 255, 0.1); }
+    .hover\:border-\[var\(--accent\)\]:hover { border-color: var(--accent); }
+    .hover\:opacity-80:hover { opacity: 0.8; }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .hover\:opacity-100:hover { opacity: 1; }
+    .hover\:text-accent:hover { color: var(--accent); }
+    .hover\:text-red-300:hover { color: #fca5a5; }
+    .hover\:underline:hover { text-decoration: underline; }
+    .focus\:border-\[var\(--accent\)\]:focus { border-color: var(--accent); }
+    .focus\:opacity-100:focus { opacity: 1; }
+    .focus-within\:border-\[var\(--accent\)\]:focus-within { border-color: var(--accent); }
+    .disabled\:opacity-50:disabled { opacity: 0.5; }
+    .group:hover .group-hover\:opacity-100 { opacity: 1; }
+    .group:hover .group-hover\:text-accent { color: var(--accent); }
+
+    /* Light-mode tweak for subtle dividers/bars */
+    :root[data-theme="light"] .bg-white\/10 { background-color: rgba(15, 23, 42, 0.08); }
+    :root[data-theme="light"] .bg-white\/15 { background-color: rgba(15, 23, 42, 0.12); }
+
+    /* === Responsive: sm (>= 640px) === */
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:inline-flex { display: inline-flex; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .sm\:col-span-2 { grid-column: span 2 / span 2; }
+      .sm\:col-span-3 { grid-column: span 3 / span 3; }
+      .sm\:col-span-5 { grid-column: span 5 / span 5; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    }
+
+    /* === Responsive: md (>= 768px) === */
+    @media (min-width: 768px) {
+      .md\:hidden { display: none !important; }
+      .md\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+      .md\:px-16 { padding-left: 4rem; padding-right: 4rem; }
+      .md\:py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+      .md\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .md\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    }
+
+    :root {
+      --bg: #0c0e14;
+      --sidebar: #131620;
+      --card: #1a1e2b;
+      --card-elevated: #212636;
+      --card-hover: #262c3f;
+      --text: #f3f4f6;
+      --sub: #94a3b8;
+      --line: rgba(255, 255, 255, 0.09);
+      --accent: #7c5cff;
+      --accent-2: #a855f7;
+      --accent-hover: #6a48f5;
+      --accent-soft: rgba(124, 92, 255, 0.14);
+      --user-bubble: #282e42;
+      --ok: #10b981;
+      --bad: #ef4444;
+      --warn: #f59e0b;
+      --code-bg: #0a0d12;
+      --code-text: #e6edf3;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f8fafc;
+      --sidebar: #f1f5f9;
+      --card: #ffffff;
+      --card-elevated: #f8fafc;
+      --card-hover: #e2e8f0;
+      --text: #0f172a;
+      --sub: #475569;
+      --line: rgba(15, 23, 42, 0.11);
+      --accent: #6246ea;
+      --accent-2: #9333ea;
+      --accent-hover: #4f35d2;
+      --accent-soft: rgba(98, 70, 234, 0.10);
+      --user-bubble: #e9eef8;
+      --code-bg: #f6f8fa;
+      --code-text: #1f2328;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      overflow: hidden;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--sub); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Brand Gradient */
+    .brand-grad {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    /* Markdown Styles */
+    .md-body { font-size: 0.94rem; line-height: 1.68; overflow-wrap: anywhere; }
+    .md-body p { margin: 0 0 0.72rem; }
+    .md-body p:last-child { margin-bottom: 0; }
+    .md-body h1, .md-body h2, .md-body h3 { font-weight: 700; margin: 1.05rem 0 0.45rem; color: var(--accent); letter-spacing: -0.01em; }
+    .md-body h1 { font-size: 1.22rem; }
+    .md-body h2 { font-size: 1.08rem; }
+    .md-body h3 { font-size: 0.98rem; }
+    .md-body ul, .md-body ol { padding-left: 1.35rem; margin: 0.5rem 0 0.75rem; }
+    .md-body ul { list-style-type: disc; }
+    .md-body ol { list-style-type: decimal; }
+    .md-body li { margin: 0.28rem 0; }
+    .md-body strong { font-weight: 700; }
+    .md-body pre {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 2.1rem 1rem 0.85rem;
+      border-radius: 0.8rem;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+      border: 1px solid var(--line);
+      font-size: 0.84rem;
+    }
+    .md-body code {
+      background: var(--accent-soft);
+      padding: 0.14rem 0.36rem;
+      border-radius: 0.35rem;
+      font-size: 0.87em;
+    }
+    .md-body pre code { background: transparent; padding: 0; font-size: inherit; }
+    .code-copy-btn {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: 0.45rem;
+      background: var(--card-elevated);
+      color: var(--sub);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .code-copy-btn:hover { color: var(--text); border-color: var(--accent); }
+    .code-lang-tag {
+      position: absolute;
+      top: 0.5rem;
+      left: 0.8rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sub);
+      opacity: 0.8;
+    }
+    .md-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 0.35rem 0.85rem;
+      margin: 0.6rem 0;
+      color: var(--sub);
+      background: var(--accent-soft);
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .md-body table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.86rem; }
+    .md-body th, .md-body td { border: 1px solid var(--line); padding: 0.5rem 0.75rem; text-align: left; }
+    .md-body th { background: var(--card-hover); font-weight: 600; }
+
+    .surface-sidebar { background: var(--sidebar); border-color: var(--line); }
+    .surface-card { background: var(--card); border-color: var(--line); }
+    .surface-elevated { background: var(--card-elevated); border-color: var(--line); }
+    .surface-hover:hover { background: var(--card-hover); }
+    .text-sub { color: var(--sub); }
+    .border-line { border-color: var(--line); }
+    .bg-accent { background: var(--accent); }
+    .bg-accent:hover { background: var(--accent-hover); }
+    .text-accent { color: var(--accent); }
+    .bg-accent-soft { background: var(--accent-soft); }
+    .user-bubble { background: var(--user-bubble); }
+
+    select option {
+      background: var(--card);
+      color: var(--text);
+    }
+
+    /* Typing cursor for live stream */
+    .stream-cursor::after {
+      content: '▋';
+      display: inline-block;
+      margin-left: 2px;
+      color: var(--accent);
+      animation: blink 0.85s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Drag & Drop highlight */
+    .drop-active {
+      outline: 2px dashed var(--accent);
+      outline-offset: -8px;
+      background: rgba(124, 92, 255, 0.06);
+    }
+
+    /* Mic recording pulse */
+    .mic-active {
+      background: rgba(239, 68, 68, 0.16) !important;
+      color: #ef4444 !important;
+      animation: pulse-ring 1.3s ease-in-out infinite;
+    }
+    @keyframes pulse-ring {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    }
+
+    /* Teleprompter */
+    .teleprompter-mirror { transform: scaleX(-1); }
+
+    /* Mobile Sidebar Overlay */
+    @media (max-width: 768px) {
+      .sidebar-panel {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 40;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        width: 288px;
+      }
+      .sidebar-panel.open { transform: translateX(0); }
+    }
+  </style>
+</head>
+<body class="flex w-full h-[100dvh] overflow-hidden">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="fixed inset-0 bg-black/60 z-30 hidden md:hidden backdrop-blur-[1px]"></div>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar-panel surface-sidebar w-72 shrink-0 border-r flex flex-col h-full">
+    <div class="p-4 flex items-center justify-between border-b border-line">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl brand-grad text-white flex items-center justify-center font-bold text-lg shadow-md">✦</div>
+        <div>
+          <div class="font-bold text-sm leading-tight">Creator Saathi</div>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-accent-soft text-accent tracking-wide">VISION 7</span>
+          </div>
+        </div>
+      </div>
+      <button id="closeSidebarBtn" type="button" class="md:hidden p-1.5 rounded-lg surface-hover text-sub" aria-label="Close menu">✕</button>
+    </div>
+
+    <div class="p-3">
+      <button id="newChatBtn" type="button" class="w-full py-2.5 px-3 rounded-xl border border-line surface-card surface-hover flex items-center justify-center gap-2 font-semibold text-sm transition shadow-sm">
+        <span>＋</span> New Chat
+      </button>
+    </div>
+
+    <!-- Language & Creator Context -->
+    <div class="px-3 pb-3 space-y-2 border-b border-line">
+      <div>
+        <label for="langSelect" class="text-[11px] font-semibold uppercase tracking-wider text-sub block px-1 mb-1">Language (Bhasha)</label>
+        <select id="langSelect" class="w-full text-sm rounded-xl border border-line surface-card px-3 py-2 outline-none focus:border-[var(--accent)]">
+          <option value="Simple Hinglish (default, easy & friendly)">Easy Hinglish</option>
+          <option value="Simple Hindi (easy words)">Simple Hindi (हिंदी)</option>
+          <option value="Simple English (easy words)">Simple English</option>
+          <option value="Simple Marathi (easy words)">Simple Marathi (मराठी)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="nicheInput" class="text-[11px] font-semibold uppercase tracking-wider text-sub block px-1 mb-1">Active Niche (Optional)</label>
+        <input id="nicheInput" type="text" placeholder="e.g. Tech, Comedy, Vlog..." class="w-full text-sm rounded-xl border border-line surface-card px-3 py-2 outline-none focus:border-[var(--accent)]">
+      </div>
+
+      <!-- Weekly Upload Goal Tracker -->
+      <div class="p-2.5 rounded-xl border border-line surface-card space-y-1.5">
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="font-semibold text-sub">🎯 Weekly Goal</span>
+          <span class="font-bold text-accent" id="goalCountText">0 / 5</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+          <div id="goalProgressBar" class="h-full brand-grad transition-all duration-200" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center justify-between gap-1.5 pt-0.5">
+          <button id="goalMinusBtn" type="button" class="px-2 py-0.5 rounded-lg border border-line surface-hover text-[11px] font-bold" aria-label="Decrease goal count">−</button>
+          <button id="goalPlusBtn" type="button" class="flex-1 py-0.5 rounded-lg bg-accent-soft text-accent text-[11px] font-bold hover:opacity-90">+1 Upload</button>
+          <button id="goalResetBtn" type="button" class="px-2 py-0.5 rounded-lg border border-line surface-hover text-[10px] text-sub" title="Reset weekly count">↺</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Creator Tools & History -->
+    <div class="p-3 flex-1 overflow-y-auto space-y-1">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-sub px-2 pb-1">Creator Tools</div>
+      <button type="button" data-tool="ideas" class="tool-btn w-full text-left px-3 py-2 rounded-xl text-sm surface-hover flex items-center gap-2.5 transition"><span>💡</span> Video Ideas</button>
+      <button type="button" data-tool="script" class="tool-btn w-full text-left px-3 py-2 rounded-xl text-sm surface-hover flex items-center gap-2.5 transition"><span>📝</span> Easy Script</button>
+      <button type="button" data-tool="hook" class="tool-btn w-full text-left px-3 py-2 rounded-xl text-sm surface-hover flex items-center gap-2.5 transition"><span>🎣</span> Catchy Hooks</button>
+      <button type="button" data-tool="thumbnail" class="tool-btn w-full text-left px-3 py-2 rounded-xl text-sm surface-hover flex items-center gap-2.5 transition"><span>🖼️</span> Thumbnail Ideas</button>
+      <button type="button" data-tool="caption" class="tool-btn w-full text-left px-3 py-2 rounded-xl text-sm surface-hover flex items-center gap-2.5 transition"><span>#️⃣</span> Captions & Hashtags</button>
+      <button type="button" data-tool="replies" class="tool-btn w-full text-left px-3 py-2 rounded-xl text-sm surface-hover flex items-center gap-2.5 transition"><span>💬</span> Pinned & Comment Replies</button>
+      <button type="button" data-tool="video" class="tool-btn w-full text-left px-3 py-2 rounded-xl text-sm surface-hover flex items-center gap-2.5 transition"><span>🎬</span> Scene Planner</button>
+      <button type="button" data-tool="checkup" class="tool-btn w-full text-left px-3 py-2 rounded-xl text-sm surface-hover flex items-center gap-2.5 transition"><span>📊</span> Channel Check-up</button>
+      <button type="button" id="sidebarVaultBtn" class="w-full text-left px-3 py-2 rounded-xl text-sm surface-hover flex items-center justify-between transition">
+        <span class="flex items-center gap-2.5"><span>📚</span> Script Vault</span>
+        <span id="sidebarVaultCount" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-accent-soft text-accent hidden">0</span>
+      </button>
+      <button type="button" id="sidebarPlannerBtn" class="w-full text-left px-3 py-2 rounded-xl text-sm surface-hover flex items-center justify-between transition">
+        <span class="flex items-center gap-2.5"><span>📅</span> Content Planner</span>
+        <span id="sidebarPlannerCount" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-accent-soft text-accent hidden">0</span>
+      </button>
+      <button type="button" id="sidebarStudioBtn" class="w-full text-left px-3 py-2 rounded-xl text-sm surface-hover flex items-center gap-2.5 transition"><span>🎨</span> Thumbnail &amp; Upload Studio</button>
+
+      <!-- Recent Chats with Search & Clear -->
+      <div class="pt-4">
+        <div class="flex items-center justify-between px-2 pb-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-sub">Recent Chats</span>
+          <button id="clearAllChatsBtn" type="button" class="text-[10px] font-semibold text-red-400 hover:underline hidden">Clear all</button>
+        </div>
+        <div class="px-1 mb-2">
+          <input id="historySearch" type="text" placeholder="Search chats..." class="w-full text-xs rounded-lg border border-line surface-card px-2.5 py-1.5 outline-none focus:border-[var(--accent)]">
+        </div>
+        <div id="historyList" class="space-y-1 text-sm text-sub px-1">
+          <div class="text-xs italic opacity-75 px-1">No saved chats yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="p-3 border-t border-line space-y-2">
+      <button id="openSettingsBtn" type="button" class="w-full py-2 px-3 rounded-xl border border-line surface-card surface-hover flex items-center justify-between text-xs font-semibold transition">
+        <span class="flex items-center gap-2">⚙️ Backup &amp; Server</span>
+        <span id="sidebarStatus" class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-500" id="statusDot"></span>
+          <span id="statusText">Connecting</span>
+        </span>
+      </button>
+      <div class="flex gap-2">
+        <button id="themeBtn" type="button" class="flex-1 py-2 px-2.5 rounded-xl border border-line surface-card surface-hover text-xs font-semibold transition">☼ Light</button>
+        <button id="searchToggleBtn" type="button" class="flex-1 py-2 px-2.5 rounded-xl border border-line surface-card surface-hover text-xs font-semibold transition">🌐 Search: Off</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Chat Area -->
+  <main class="flex-1 flex flex-col h-full min-w-0 relative">
+    <!-- Top Header -->
+    <header class="h-14 border-b border-line surface-card px-3 md:px-4 flex items-center justify-between shrink-0 gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="openSidebarBtn" type="button" class="md:hidden p-2 rounded-lg surface-hover" aria-label="Open menu">☰</button>
+        <div class="truncate">
+          <h1 class="font-bold text-sm md:text-base truncate" id="headerTitle">Creator Saathi AI</h1>
+          <div class="text-[11px] text-sub truncate" id="modelBadge">Public AI Mode · No API key needed</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="openStudioBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-line text-xs font-semibold surface-hover transition" title="Thumbnail Preview, Title Checker &amp; Upload Checklist">🎨 <span class="hidden sm:inline">Studio</span></button>
+        <button id="openPlannerBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-line text-xs font-semibold surface-hover transition" title="Open Content Planner">📅 <span class="hidden sm:inline">Plan</span><span id="headerPlannerCount" class="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-accent-soft text-accent hidden">0</span></button>
+        <button id="openVaultBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-line text-xs font-semibold surface-hover transition" title="Open saved scripts">📚 <span class="hidden sm:inline">Vault</span><span id="headerVaultCount" class="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-accent-soft text-accent hidden">0</span></button>
+        <button id="exportChatBtn" type="button" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-line text-xs font-semibold surface-hover transition" title="Export current chat as Markdown">⬇ Export</button>
+        <button id="topSettingsBtn" type="button" class="md:hidden px-2.5 py-1.5 rounded-xl border border-line text-xs font-semibold surface-hover">⚙️ Data</button>
+        <button id="openAnalyticsBtn" type="button" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-line text-xs font-semibold surface-hover transition">📊 Manual Analytics</button>
+      </div>
+    </header>
+
+    <!-- Chat Messages Container -->
+    <div id="chatScroll" class="flex-1 overflow-y-auto px-3 md:px-4 py-6 scroll-smooth relative">
+      <div id="chatContainer" class="max-w-3xl mx-auto space-y-6">
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="py-8 md:py-14 text-center space-y-6">
+          <div class="w-16 h-16 mx-auto rounded-2xl brand-grad text-white flex items-center justify-center text-3xl shadow-lg">✦</div>
+          <div>
+            <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">Namaste! Aaj kya banayein?</h2>
+            <p class="text-sub mt-2 text-sm md:text-base max-w-lg mx-auto">Main aapka AI creator partner hoon — live streaming answers, voice input, script timer, aur Hinglish, Hindi, English ya Marathi mein instant help.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto text-left">
+            <button type="button" data-quick="Mere tech channel ke liye 5 viral YouTube Shorts ideas do jo 10 saal ke bachche ko bhi samajh aayein." class="quick-prompt p-4 rounded-2xl border border-line surface-card surface-hover transition group">
+              <div class="font-semibold text-sm mb-1 group-hover:text-accent transition">💡 5 Shorts Ideas</div>
+              <div class="text-xs text-sub">Simple aur high-retention topic ideas</div>
+            </button>
+            <button type="button" data-quick="Ek 30 second ka YouTube Short script likho: 'Phone ki battery jaldi kyun khatam hoti hai?'" class="quick-prompt p-4 rounded-2xl border border-line surface-card surface-hover transition group">
+              <div class="font-semibold text-sm mb-1 group-hover:text-accent transition">📝 Easy 30s Script</div>
+              <div class="text-xs text-sub">Hook + main point + ending + read timer</div>
+            </button>
+            <button type="button" data-quick="Ek 3-scene ka storyboard banao (9:16) jisme ek chhota robot chai bana raha ho. AI video prompts bhi dena." class="quick-prompt p-4 rounded-2xl border border-line surface-card surface-hover transition group">
+              <div class="font-semibold text-sm mb-1 group-hover:text-accent transition">🎬 Video Scene Plan</div>
+              <div class="text-xs text-sub">Scenes + ready-to-copy AI prompts</div>
+            </button>
+            <button type="button" data-tool-open="analyticsModal" class="p-4 rounded-2xl border border-line surface-card surface-hover transition group">
+              <div class="font-semibold text-sm mb-1 group-hover:text-accent transition">📊 Channel Check-up</div>
+              <div class="text-xs text-sub">Real views paste karo + instant engagement math</div>
+            </button>
+          </div>
+          <div class="text-xs text-sub opacity-80">
+            Tip: Image ya script file seedha yahan drag &amp; drop bhi kar sakte ho 📎
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Input Area -->
+    <div class="border-t border-line surface-card px-3 md:px-4 pt-2.5 pb-3 shrink-0">
+      <div class="max-w-3xl mx-auto">
+        <!-- Quick Format & Tone Chips -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 text-[11px]">
+          <span class="text-sub font-semibold shrink-0 pr-0.5">Format:</span>
+          <button type="button" data-format="YouTube Shorts (9:16)" class="fmt-chip shrink-0 px-2.5 py-1 rounded-full border border-line surface-elevated hover:border-[var(--accent)] transition">Shorts</button>
+          <button type="button" data-format="Instagram Reels (9:16)" class="fmt-chip shrink-0 px-2.5 py-1 rounded-full border border-line surface-elevated hover:border-[var(--accent)] transition">Reels</button>
+          <button type="button" data-format="YouTube Long Video" class="fmt-chip shrink-0 px-2.5 py-1 rounded-full border border-line surface-elevated hover:border-[var(--accent)] transition">Long Video</button>
+          <button type="button" data-format="Instagram Carousel" class="fmt-chip shrink-0 px-2.5 py-1 rounded-full border border-line surface-elevated hover:border-[var(--accent)] transition">Carousel</button>
+          <span class="w-px h-4 bg-white/15 shrink-0 mx-1"></span>
+          <span class="text-sub font-semibold shrink-0 pr-0.5">Tone:</span>
+          <button type="button" data-tone="Friendly & simple" class="tone-chip shrink-0 px-2.5 py-1 rounded-full border border-line surface-elevated hover:border-[var(--accent)] transition">Friendly</button>
+          <button type="button" data-tone="Funny & energetic" class="tone-chip shrink-0 px-2.5 py-1 rounded-full border border-line surface-elevated hover:border-[var(--accent)] transition">Funny</button>
+          <button type="button" data-tone="Bold & high-energy hook" class="tone-chip shrink-0 px-2.5 py-1 rounded-full border border-line surface-elevated hover:border-[var(--accent)] transition">Bold</button>
+          <button type="button" data-tone="Clear educator / teacher" class="tone-chip shrink-0 px-2.5 py-1 rounded-full border border-line surface-elevated hover:border-[var(--accent)] transition">Teacher</button>
+          <button type="button" data-tone="Engaging storyteller with suspense" class="tone-chip shrink-0 px-2.5 py-1 rounded-full border border-line surface-elevated hover:border-[var(--accent)] transition">Storyteller</button>
+        </div>
+
+        <!-- Attachment Preview -->
+        <div id="attachPreview" class="hidden mb-2 p-2 rounded-xl border border-line surface-elevated flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2.5 truncate">
+            <img id="attachThumb" class="hidden w-9 h-9 rounded-lg object-cover border border-line shrink-0" alt="Attachment preview">
+            <span id="attachIcon" class="text-base">📎</span>
+            <div class="truncate">
+              <div id="attachName" class="font-medium truncate"></div>
+              <div id="attachSize" class="text-[10px] text-sub"></div>
+            </div>
+          </div>
+          <button id="removeAttachBtn" type="button" class="text-red-400 hover:text-red-300 font-bold px-2 py-1 rounded-lg surface-hover" aria-label="Remove attachment">✕</button>
+        </div>
+
+        <!-- Composer -->
+        <div class="relative flex items-end gap-1.5 rounded-2xl border border-line surface-elevated p-2 focus-within:border-[var(--accent)] shadow-sm transition">
+          <input type="file" id="fileInput" class="hidden" accept="image/*,.txt,.csv,.json,.md">
+          <button id="attachBtn" type="button" class="p-2.5 rounded-xl surface-hover text-sub shrink-0 transition" title="Attach image or text file" aria-label="Attach file">📎</button>
+          <button id="micBtn" type="button" class="p-2.5 rounded-xl surface-hover text-sub shrink-0 transition" title="Voice input (speak your idea)" aria-label="Voice input">🎤</button>
+          <textarea id="msgInput" rows="1" placeholder="Yahan likho ya mic dabao... (e.g. Ek easy reel script likho)" class="flex-1 bg-transparent outline-none resize-none max-h-40 py-2 px-1 text-sm md:text-base leading-relaxed"></textarea>
+          <button id="stopBtn" type="button" class="hidden p-2.5 px-3.5 rounded-xl bg-red-500/90 hover:bg-red-500 text-white font-semibold text-xs sm:text-sm shrink-0 transition" aria-label="Stop generating">■ Stop</button>
+          <button id="sendBtn" type="button" class="p-2.5 px-4 rounded-xl brand-grad text-white font-semibold text-xs sm:text-sm shrink-0 disabled:opacity-50 transition shadow-sm" aria-label="Send message">Send</button>
+        </div>
+        <div class="flex items-center justify-between mt-1.5 px-1 text-[11px] text-sub gap-2">
+          <span class="truncate">Enter to send · Shift+Enter for new line</span>
+          <span class="shrink-0 hidden sm:inline">Live streaming · Manual analytics only</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Server Status & Backup Modal (No API Key Required) -->
+  <div id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-[1px]">
+    <div class="surface-card border border-line rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="settingsModalTitle" class="text-lg font-bold">⚙️ Server Status &amp; Backup</h2>
+        <button type="button" data-close-modal="settingsModal" class="text-sub hover:opacity-80 p-1" aria-label="Close modal">✕</button>
+      </div>
+      <p class="text-xs text-sub leading-relaxed">
+        Yeh public website hai — aapko apni API key daalne ki zaroorat nahi hai. Saari AI requests humare secure server proxy (<code>/api/chat</code>) se jaati hain.
+      </p>
+
+      <div id="serverStatusBox" class="p-3 rounded-xl text-xs border border-line text-sub leading-relaxed">
+        Checking server status...
+      </div>
+
+      <!-- Optional Model Selector -->
+      <div id="modelSelectWrap" class="hidden space-y-1.5">
+        <label for="modelSelect" class="text-xs font-semibold block">Active Gemini Model</label>
+        <select id="modelSelect" class="w-full text-sm rounded-xl border border-line surface-card px-3 py-2 outline-none focus:border-[var(--accent)]"></select>
+        <div class="text-[10px] text-sub">Flash models fastest hain; Pro models deep analysis ke liye best hain.</div>
+      </div>
+
+      <div class="border-t border-line pt-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold">💾 Backup &amp; Restore Data</span>
+          <span class="text-[10px] text-sub">100% browser local</span>
+        </div>
+        <div class="flex gap-2">
+          <button id="exportBackupBtn" type="button" class="flex-1 py-2 px-3 rounded-xl border border-line surface-hover text-xs font-semibold">⬇ Export Backup</button>
+          <button id="importBackupBtn" type="button" class="flex-1 py-2 px-3 rounded-xl border border-line surface-hover text-xs font-semibold">⬆ Import Backup</button>
+          <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden">
+        </div>
+      </div>
+
+      <div class="text-[11px] text-sub border-t border-line pt-3">
+        <strong>Privacy Note:</strong> Aapke chats, Script Vault, Content Planner, Checklist aur Weekly Goal sirf aapke browser mein save rehte hain. Fair usage ke liye server par rate limit (20 req/min) active hai.
+      </div>
+    </div>
+  </div>
+
+  <!-- Creator Intelligence (Manual Analytics) Modal -->
+  <div id="analyticsModal" role="dialog" aria-modal="true" aria-labelledby="analyticsModalTitle" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-[1px]">
+    <div class="surface-card border border-line rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4 max-h-[90dvh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 id="analyticsModalTitle" class="text-lg font-bold">📊 Creator Channel Check-up</h2>
+          <p class="text-[11px] text-sub">Manual Input (Honest Analytics — no auto YouTube/IG login)</p>
+        </div>
+        <button type="button" data-close-modal="analyticsModal" class="text-sub hover:opacity-80 p-1" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <div>
+          <label for="anNiche" class="text-xs font-semibold block mb-1">Channel Niche</label>
+          <input id="anNiche" type="text" placeholder="e.g. Tech Tips / Cooking" class="w-full rounded-xl border border-line bg-transparent px-3 py-2 outline-none focus:border-[var(--accent)]">
+        </div>
+        <div>
+          <label for="anPlatform" class="text-xs font-semibold block mb-1">Platform</label>
+          <select id="anPlatform" class="w-full rounded-xl border border-line surface-card px-3 py-2 outline-none focus:border-[var(--accent)]">
+            <option>YouTube Shorts</option>
+            <option>YouTube Long Video</option>
+            <option>Instagram Reels</option>
+          </select>
+        </div>
+        <div>
+          <label for="anViews" class="text-xs font-semibold block mb-1">Avg Views (last 5 videos)</label>
+          <input id="anViews" type="number" min="0" placeholder="e.g. 1200" class="w-full rounded-xl border border-line bg-transparent px-3 py-2 outline-none focus:border-[var(--accent)]">
+        </div>
+        <div>
+          <label for="anLikes" class="text-xs font-semibold block mb-1">Avg Likes (Optional)</label>
+          <input id="anLikes" type="number" min="0" placeholder="e.g. 60" class="w-full rounded-xl border border-line bg-transparent px-3 py-2 outline-none focus:border-[var(--accent)]">
+        </div>
+        <div class="sm:col-span-2">
+          <label for="anEng" class="text-xs font-semibold block mb-1">Avg Comments / Shares (Optional)</label>
+          <input id="anEng" type="text" placeholder="e.g. 5 comments, 8 shares" class="w-full rounded-xl border border-line bg-transparent px-3 py-2 outline-none focus:border-[var(--accent)]">
+        </div>
+      </div>
+
+      <!-- Instant Client-Side Engagement Rate Preview -->
+      <div id="anCalcBox" class="hidden p-3 rounded-xl border border-line surface-elevated flex items-center justify-between text-xs">
+        <div>
+          <div class="font-semibold">Instant Engagement Rate (Likes ÷ Views)</div>
+          <div id="anCalcNote" class="text-sub mt-0.5">Calculated locally from your entered numbers.</div>
+        </div>
+        <div id="anCalcValue" class="text-lg font-extrabold text-accent">0%</div>
+      </div>
+
+      <div>
+        <label for="anNotes" class="text-xs font-semibold block mb-1">Watch Time / Retention / Video Comparison (Optional)</label>
+        <textarea id="anNotes" rows="3" placeholder="e.g. Video A (Phone tips) got 5000 views, Video B (Unboxing) got 400 views. People leave after 5 seconds." class="w-full rounded-xl border border-line bg-transparent px-3 py-2 text-sm outline-none focus:border-[var(--accent)]"></textarea>
+      </div>
+
+      <button id="runAnalyticsBtn" type="button" class="w-full py-2.5 rounded-xl brand-grad text-white font-semibold text-sm">Analyze My Real Data in Chat</button>
+    </div>
+  </div>
+
+  <!-- Clear All Confirmation Modal (replaces native confirm()) -->
+  <div id="confirmClearModal" role="dialog" aria-modal="true" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-[1px]">
+    <div class="surface-card border border-line rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <h2 class="text-base font-bold">Saare chats delete karein?</h2>
+      <p class="text-xs text-sub leading-relaxed">Yeh action undo nahi hoga. Saare saved chats browser se remove ho jayenge.</p>
+      <div class="flex gap-2 justify-end">
+        <button type="button" data-close-modal="confirmClearModal" class="px-4 py-2 rounded-xl border border-line surface-hover text-xs font-semibold">Cancel</button>
+        <button id="confirmClearBtn" type="button" class="px-4 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs font-semibold">Delete All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Vault Modal -->
+  <div id="vaultModal" role="dialog" aria-modal="true" aria-labelledby="vaultModalTitle" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-[1px]">
+    <div class="surface-card border border-line rounded-2xl max-w-2xl w-full p-5 shadow-2xl flex flex-col max-h-[88dvh] space-y-3">
+      <div class="flex items-center justify-between shrink-0">
+        <div>
+          <h2 id="vaultModalTitle" class="text-lg font-bold">📚 Script Vault</h2>
+          <p class="text-[11px] text-sub">Aapke saved scripts, hooks aur ideas — offline browser storage mein safe</p>
+        </div>
+        <button type="button" data-close-modal="vaultModal" class="text-sub hover:opacity-80 p-1" aria-label="Close modal">✕</button>
+      </div>
+      <div class="shrink-0">
+        <input id="vaultSearch" type="text" placeholder="Search saved scripts..." class="w-full text-sm rounded-xl border border-line surface-elevated px-3 py-2 outline-none focus:border-[var(--accent)]">
+      </div>
+      <div id="vaultList" class="flex-1 overflow-y-auto space-y-2.5 pr-1">
+        <div class="text-sm text-sub italic text-center py-8">Abhi koi script save nahi hai. Kisi bhi AI reply par <strong>⭐ Save</strong> dabao!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Studio Teleprompter Modal -->
+  <div id="teleprompterModal" role="dialog" aria-modal="true" aria-labelledby="tpTitle" class="fixed inset-0 bg-[#050608] z-[60] hidden flex-col text-white">
+    <div class="px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 bg-[#0c0e14] shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse shrink-0"></span>
+        <h2 id="tpTitle" class="font-bold text-sm truncate">Teleprompter Studio</h2>
+        <span id="tpDuration" class="text-[11px] text-purple-300 bg-purple-500/15 px-2 py-0.5 rounded-full shrink-0"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="tpMirrorBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-white/15 text-xs font-semibold hover:bg-white/10 transition">⇆ Mirror</button>
+        <button id="tpRestartBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-white/15 text-xs font-semibold hover:bg-white/10 transition">↺ Top</button>
+        <button id="tpPlayBtn" type="button" class="px-4 py-1.5 rounded-lg brand-grad text-xs font-bold shadow">▶ Play</button>
+        <button type="button" data-close-modal="teleprompterModal" id="tpCloseBtn" class="px-2.5 py-1.5 rounded-lg border border-white/15 text-xs font-semibold hover:bg-white/10 transition" aria-label="Close teleprompter">✕ Close</button>
+      </div>
+    </div>
+    <div class="px-4 py-2 border-b border-white/10 bg-[#0c0e14]/80 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-300 shrink-0">
+      <label class="flex items-center gap-2">
+        <span>Speed</span>
+        <input id="tpSpeed" type="range" min="1" max="10" value="3" class="accent-purple-500 w-28">
+        <span id="tpSpeedVal" class="w-4 text-right font-semibold">3</span>
+      </label>
+      <label class="flex items-center gap-2">
+        <span>Text Size</span>
+        <input id="tpFontSize" type="range" min="20" max="48" value="30" class="accent-purple-500 w-28">
+        <span id="tpFontSizeVal" class="w-9 text-right font-semibold">30px</span>
+      </label>
+    </div>
+    <div class="relative flex-1 overflow-y-auto px-6 md:px-16" id="tpScrollArea">
+      <!-- Subtle eye-line guide -->
+      <div class="pointer-events-none fixed left-0 right-0 top-[42%] border-t border-purple-500/25 z-10"></div>
+      <div id="tpText" class="max-w-3xl mx-auto py-[38vh] font-semibold leading-[1.7] tracking-tight whitespace-pre-wrap text-center select-text" style="font-size: 30px;"></div>
+    </div>
+  </div>
+
+  <!-- Content Planner Modal -->
+  <div id="plannerModal" role="dialog" aria-modal="true" aria-labelledby="plannerModalTitle" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-[1px]">
+    <div class="surface-card border border-line rounded-2xl max-w-2xl w-full p-5 shadow-2xl flex flex-col max-h-[90dvh] space-y-4">
+      <div class="flex items-center justify-between shrink-0">
+        <div>
+          <h2 id="plannerModalTitle" class="text-lg font-bold">📅 Content Planner</h2>
+          <p class="text-[11px] text-sub">Apne next videos track karo — Idea → Scripting → Filming → Published</p>
+        </div>
+        <button type="button" data-close-modal="plannerModal" class="text-sub hover:opacity-80 p-1" aria-label="Close modal">✕</button>
+      </div>
+
+      <!-- Summary Counters -->
+      <div class="grid grid-cols-4 gap-2 shrink-0 text-center">
+        <div class="p-2 rounded-xl border border-line surface-elevated">
+          <div id="plCountTotal" class="text-base font-extrabold">0</div>
+          <div class="text-[10px] text-sub">Total</div>
+        </div>
+        <div class="p-2 rounded-xl border border-line surface-elevated">
+          <div id="plCountIdea" class="text-base font-extrabold text-amber-400">0</div>
+          <div class="text-[10px] text-sub">Ideas</div>
+        </div>
+        <div class="p-2 rounded-xl border border-line surface-elevated">
+          <div id="plCountProg" class="text-base font-extrabold text-accent">0</div>
+          <div class="text-[10px] text-sub">Active</div>
+        </div>
+        <div class="p-2 rounded-xl border border-line surface-elevated">
+          <div id="plCountDone" class="text-base font-extrabold text-emerald-400">0</div>
+          <div class="text-[10px] text-sub">Published</div>
+        </div>
+      </div>
+
+      <!-- Add New Video Idea Form -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 shrink-0">
+        <input id="plTitleInput" type="text" placeholder="Video topic / title..." class="sm:col-span-5 text-sm rounded-xl border border-line surface-elevated px-3 py-2 outline-none focus:border-[var(--accent)]">
+        <select id="plPlatformInput" class="sm:col-span-3 text-sm rounded-xl border border-line surface-card px-2.5 py-2 outline-none focus:border-[var(--accent)]">
+          <option>YT Shorts</option>
+          <option>IG Reels</option>
+          <option>Long Video</option>
+          <option>Carousel</option>
+        </select>
+        <input id="plDateInput" type="date" class="sm:col-span-2 text-xs rounded-xl border border-line surface-elevated px-2 py-2 outline-none focus:border-[var(--accent)]">
+        <button id="plAddBtn" type="button" class="sm:col-span-2 py-2 px-3 rounded-xl brand-grad text-white text-xs font-bold shadow-sm">＋ Add</button>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0 text-xs">
+        <button type="button" data-pl-filter="all" class="pl-filter-btn px-3 py-1 rounded-full bg-accent-soft text-accent font-semibold border border-[var(--accent)]">All</button>
+        <button type="button" data-pl-filter="Idea" class="pl-filter-btn px-3 py-1 rounded-full border border-line surface-elevated">Idea</button>
+        <button type="button" data-pl-filter="Scripting" class="pl-filter-btn px-3 py-1 rounded-full border border-line surface-elevated">Scripting</button>
+        <button type="button" data-pl-filter="Filming" class="pl-filter-btn px-3 py-1 rounded-full border border-line surface-elevated">Filming</button>
+        <button type="button" data-pl-filter="Published" class="pl-filter-btn px-3 py-1 rounded-full border border-line surface-elevated">Published</button>
+      </div>
+
+      <!-- Planner Items List -->
+      <div id="plannerList" class="flex-1 overflow-y-auto space-y-2 pr-1">
+        <div class="text-sm text-sub italic text-center py-8">Abhi koi video planned nahi hai. Upar se apna pehla video idea add karo!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thumbnail, Title & Upload Studio Modal -->
+  <div id="studioModal" role="dialog" aria-modal="true" aria-labelledby="studioModalTitle" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-[1px]">
+    <div class="surface-card border border-line rounded-2xl max-w-2xl w-full p-5 shadow-2xl flex flex-col max-h-[92dvh] space-y-4">
+      <div class="flex items-center justify-between shrink-0">
+        <div>
+          <h2 id="studioModalTitle" class="text-lg font-bold">🎨 Creator Studio</h2>
+          <p class="text-[11px] text-sub">Thumbnail text preview, title score checker &amp; upload checklist (100% offline)</p>
+        </div>
+        <button type="button" data-close-modal="studioModal" class="text-sub hover:opacity-80 p-1" aria-label="Close modal">✕</button>
+      </div>
+
+      <!-- Studio Tabs -->
+      <div class="flex gap-1.5 border-b border-line pb-2.5 shrink-0 text-xs overflow-x-auto no-scrollbar">
+        <button type="button" data-studio-tab="thumb" class="studio-tab-btn px-3 py-1.5 rounded-xl bg-accent-soft text-accent font-semibold border border-[var(--accent)] shrink-0">🖼️ Thumbnail Preview</button>
+        <button type="button" data-studio-tab="title" class="studio-tab-btn px-3 py-1.5 rounded-xl border border-line surface-elevated font-semibold shrink-0">🏷️ Title Checker</button>
+        <button type="button" data-studio-tab="check" class="studio-tab-btn px-3 py-1.5 rounded-xl border border-line surface-elevated font-semibold shrink-0">✅ Upload Checklist</button>
+        <button type="button" data-studio-tab="timer" class="studio-tab-btn px-3 py-1.5 rounded-xl border border-line surface-elevated font-semibold shrink-0">⏱️ Shoot Timer</button>
+        <button type="button" data-studio-tab="tags" class="studio-tab-btn px-3 py-1.5 rounded-xl border border-line surface-elevated font-semibold shrink-0">#️⃣ Tags &amp; Hook</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto space-y-4 pr-1">
+        <!-- Tab 1: Thumbnail Preview & PNG Export -->
+        <div id="studioTabThumb" class="space-y-3">
+          <div class="flex justify-center bg-black/30 rounded-xl p-3 border border-line">
+            <canvas id="thumbCanvas" width="640" height="360" class="rounded-lg max-w-full h-auto shadow-lg"></canvas>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+            <div class="sm:col-span-2">
+              <label for="thTextInput" class="text-xs font-semibold block mb-1">Thumbnail Big Text (2-5 words best)</label>
+              <input id="thTextInput" type="text" value="STOP DOING THIS!" placeholder="e.g. 5 SECRET TIPS" class="w-full rounded-xl border border-line surface-elevated px-3 py-2 outline-none focus:border-[var(--accent)]">
+            </div>
+            <div>
+              <label for="thSubInput" class="text-xs font-semibold block mb-1">Small Subtext (Optional)</label>
+              <input id="thSubInput" type="text" placeholder="e.g. 2026 Guide" class="w-full rounded-xl border border-line surface-elevated px-3 py-2 outline-none focus:border-[var(--accent)]">
+            </div>
+            <div>
+              <label for="thStyleSelect" class="text-xs font-semibold block mb-1">Background Theme</label>
+              <select id="thStyleSelect" class="w-full rounded-xl border border-line surface-card px-3 py-2 outline-none focus:border-[var(--accent)]">
+                <option value="neon">Purple Neon Dark</option>
+                <option value="fire">Bold Red / Fire</option>
+                <option value="sunset">Warm Sunset Glow</option>
+                <option value="ocean">Tech Blue / Ocean</option>
+                <option value="clean">Clean Light Studio</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="thRatio16" class="flex-1 py-2 rounded-xl bg-accent-soft text-accent border border-[var(--accent)] text-xs font-semibold">16:9 YouTube</button>
+              <button type="button" id="thRatio9" class="flex-1 py-2 rounded-xl border border-line surface-elevated text-xs font-semibold">9:16 Reels</button>
+            </div>
+            <button type="button" id="thDownloadBtn" class="py-2 px-4 rounded-xl brand-grad text-white text-xs font-bold shadow">⬇ Download PNG</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Rule-Based Title Checker -->
+        <div id="studioTabTitle" class="hidden space-y-3">
+          <div>
+            <label for="titleCheckInput" class="text-xs font-semibold block mb-1">Paste Your Video Title</label>
+            <input id="titleCheckInput" type="text" placeholder="e.g. 5 Phone Battery Tips Jo Koi Nahi Batata (2026)" class="w-full text-sm rounded-xl border border-line surface-elevated px-3 py-2.5 outline-none focus:border-[var(--accent)]">
+            <div class="flex justify-between text-[11px] text-sub mt-1 px-1">
+              <span>Honest rule-based checklist (not AI prediction)</span>
+              <span id="titleCharCount">0 / 60 chars</span>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl border border-line surface-elevated flex items-center justify-between">
+            <div>
+              <div class="text-xs text-sub font-semibold uppercase tracking-wide">Readiness Score</div>
+              <div id="titleScoreVerdict" class="text-sm font-bold mt-0.5">Upar title type karo!</div>
+            </div>
+            <div id="titleScoreNum" class="text-3xl font-extrabold text-accent">--</div>
+          </div>
+          <div id="titleChecksList" class="space-y-1.5 text-xs"></div>
+        </div>
+
+        <!-- Tab 3: Pre-Upload Launch Checklist -->
+        <div id="studioTabCheck" class="hidden space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold">Progress: <span id="clProgressText" class="text-accent">0 / 8</span> done</span>
+            <button type="button" id="clResetBtn" class="text-red-400 hover:underline font-semibold">Reset All</button>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+            <div id="clProgressBar" class="h-full brand-grad transition-all duration-200" style="width: 0%"></div>
+          </div>
+          <div id="clItemsList" class="space-y-2"></div>
+        </div>
+
+        <!-- Tab 4: Shorts/Reels Recording Beat Timer -->
+        <div id="studioTabTimer" class="hidden space-y-4 text-center">
+          <div class="flex flex-wrap justify-center gap-2 text-xs">
+            <button type="button" data-timer-sec="15" class="timer-preset-btn px-3 py-1.5 rounded-full border border-line surface-elevated hover:border-[var(--accent)] font-semibold">15s Reel</button>
+            <button type="button" data-timer-sec="30" class="timer-preset-btn px-3 py-1.5 rounded-full bg-accent-soft text-accent border border-[var(--accent)] font-semibold">30s Short</button>
+            <button type="button" data-timer-sec="45" class="timer-preset-btn px-3 py-1.5 rounded-full border border-line surface-elevated hover:border-[var(--accent)] font-semibold">45s Short</button>
+            <button type="button" data-timer-sec="60" class="timer-preset-btn px-3 py-1.5 rounded-full border border-line surface-elevated hover:border-[var(--accent)] font-semibold">60s Short</button>
+          </div>
+          <div class="p-6 rounded-2xl border border-line surface-elevated space-y-3">
+            <div id="timerPhaseBadge" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-400">🎣 HOOK (First 3s)</div>
+            <div id="timerDisplay" class="text-5xl font-extrabold tracking-tight tabular-nums">00:30</div>
+            <div id="timerPhaseHint" class="text-xs text-sub">Strong opening line bolo — viewer ko scroll karne se roko!</div>
+            <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden mt-2">
+              <div id="timerProgressBar" class="h-full brand-grad transition-all duration-100" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button type="button" id="timerStartBtn" class="px-6 py-2.5 rounded-xl brand-grad text-white text-sm font-bold shadow">▶ Start</button>
+            <button type="button" id="timerResetBtn" class="px-4 py-2.5 rounded-xl border border-line surface-hover text-sm font-semibold">↺ Reset</button>
+            <button type="button" id="timerSoundBtn" class="px-3.5 py-2.5 rounded-xl border border-line surface-hover text-xs font-semibold">🔔 Cue: On</button>
+          </div>
+        </div>
+
+        <!-- Tab 5: Instant Hashtag & Hook Mixer -->
+        <div id="studioTabTags" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
+            <input id="tagKeywordInput" type="text" placeholder="Topic (e.g. phone battery, gym)" class="sm:col-span-2 rounded-xl border border-line surface-elevated px-3 py-2 outline-none focus:border-[var(--accent)]">
+            <select id="tagPlatformSelect" class="rounded-xl border border-line surface-card px-2.5 py-2 outline-none focus:border-[var(--accent)]">
+              <option value="shorts">YT Shorts</option>
+              <option value="reels">IG Reels</option>
+              <option value="long">Long Video</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <button type="button" data-hook-style="curiosity" class="hook-style-btn px-2.5 py-1 rounded-full bg-accent-soft text-accent border border-[var(--accent)] font-semibold">Curiosity</button>
+            <button type="button" data-hook-style="mistake" class="hook-style-btn px-2.5 py-1 rounded-full border border-line surface-elevated font-semibold">Mistake</button>
+            <button type="button" data-hook-style="list" class="hook-style-btn px-2.5 py-1 rounded-full border border-line surface-elevated font-semibold">Listicle</button>
+            <button type="button" data-hook-style="challenge" class="hook-style-btn px-2.5 py-1 rounded-full border border-line surface-elevated font-semibold">Challenge</button>
+          </div>
+          <div class="p-3 rounded-xl border border-line surface-elevated space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-sub uppercase">Ready-to-Copy Hook + Hashtags</span>
+              <span id="tagCountBadge" class="text-[10px] text-accent font-bold">0 tags</span>
+            </div>
+            <textarea id="tagOutputBox" rows="5" readonly class="w-full bg-transparent text-xs md:text-sm outline-none resize-none leading-relaxed"></textarea>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="copyTagsBtn" class="flex-1 py-2.5 rounded-xl brand-grad text-white text-xs font-bold shadow">📋 Copy Caption &amp; Tags</button>
+            <button type="button" id="askAiTagsBtn" class="py-2.5 px-4 rounded-xl border border-line surface-hover text-xs font-semibold">✨ Ask AI for More</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-accent text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity z-50"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // --- Constants & Storage Keys ---
+      const MODEL_STORAGE = 'cs_v2_active_model';
+      const THEME_STORAGE = 'cs_v2_theme';
+      const CHATS_STORAGE = 'cs_v2_chats';
+      const VAULT_STORAGE = 'cs_v3_vault';
+      const PLANNER_STORAGE = 'cs_v4_planner';
+      const CHECKLIST_STORAGE = 'cs_v5_checklist';
+      const GOAL_STORAGE = 'cs_v7_goal';
+      const LANG_STORAGE = 'cs_v2_lang';
+      const NICHE_STORAGE = 'cs_v2_niche';
+      const MAX_FILE_SIZE_BYTES = 4 * 1024 * 1024; // 4 MB limit
+      const SPEAKING_WPM = 130; // Comfortable conversational pace for Shorts/Reels
+
+      // --- Safe LocalStorage Helpers ---
+      function safeGetItem(key, fallback = '') {
+        try {
+          const val = localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function safeSetItem(key, value) {
+        try {
+          localStorage.setItem(key, value);
+          return true;
+        } catch (err) {
+          console.warn('localStorage write failed:', err);
+          return false;
+        }
+      }
+
+      function safeRemoveItem(key) {
+        try {
+          localStorage.removeItem(key);
+        } catch {
+          // ignore
+        }
+      }
+
+      function loadJsonSafely(key, fallback) {
+        try {
+          const raw = safeGetItem(key, '');
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      // --- State ---
+      let activeModel = safeGetItem(MODEL_STORAGE, 'gemini-flash-latest');
+      let availableModels = ['gemini-flash-latest'];
+      let useSearch = false;
+      let isGenerating = false;
+      let activeAbortController = null;
+      let selectedFormat = '';
+      let selectedTone = '';
+      let currentAttachment = null; // { name, mimeType, base64, dataUrl, textContent, size, isImage }
+      let lastUserAttachment = null;
+      let messages = []; // [{ role: 'user'|'model', text, attachmentName, sources }]
+      let chats = loadJsonSafely(CHATS_STORAGE, []);
+      let vault = loadJsonSafely(VAULT_STORAGE, []);
+      let plannerItems = loadJsonSafely(PLANNER_STORAGE, []);
+      let plannerFilter = 'all';
+      let thumbRatio = '16:9';
+      const CHECKLIST_LABELS = [
+        'First 3 seconds mein strong hook hai',
+        'Title 60 characters ke andar aur catchy hai',
+        'Thumbnail text mobile screen par readable hai',
+        'Captions / subtitles add kiye hain',
+        'Audio volume clear & balanced hai',
+        'Clear ending CTA (Subscribe / Comment / Save)',
+        'Pinned comment ready rakha hai',
+        'Description & 5-8 relevant hashtags added'
+      ];
+      let checklistState = loadJsonSafely(CHECKLIST_STORAGE, []);
+      let tpPlaying = false;
+      let tpRafId = null;
+      let tpLastTime = 0;
+      let tpMirrored = false;
+      let speakingIdx = -1;
+      let currentChatId = null;
+      let speechRec = null;
+      let isListening = false;
+
+      // --- DOM Helpers ---
+      const $ = id => document.getElementById(id);
+
+      let toastTimer = null;
+      function toast(msg) {
+        const t = $('toast');
+        t.textContent = msg;
+        t.classList.remove('opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.add('opacity-0'), 2200);
+      }
+
+      function openModal(id) {
+        const el = $(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(id) {
+        const el = $(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      ['settingsModal', 'analyticsModal', 'confirmClearModal', 'vaultModal', 'plannerModal', 'studioModal'].forEach(id => {
+        const modal = $(id);
+        if (modal) {
+          modal.addEventListener('click', e => {
+            if (e.target === modal) closeModal(id);
+          });
+        }
+      });
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeModal('settingsModal');
+          closeModal('analyticsModal');
+          closeModal('confirmClearModal');
+          closeModal('vaultModal');
+          closeModal('plannerModal');
+          stopShootTimer();
+          closeModal('studioModal');
+          stopTeleprompter();
+          closeModal('teleprompterModal');
+          toggleSidebar(false);
+        }
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          $('newChatBtn').click();
+        }
+        if (e.code === 'Space' && !$('teleprompterModal').classList.contains('hidden')) {
+          const tag = (e.target && e.target.tagName) || '';
+          if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'BUTTON') {
+            e.preventDefault();
+            $('tpPlayBtn').click();
+          }
+        }
+      });
+
+      function setStatus(state, label, modelName = '') {
+        const dot = $('statusDot');
+        const txt = $('statusText');
+        const badge = $('modelBadge');
+        txt.textContent = label;
+        dot.className = 'w-2 h-2 rounded-full ' + (
+          state === 'ok' ? 'bg-emerald-500' :
+          state === 'bad' ? 'bg-red-500' :
+          'bg-amber-500'
+        );
+        if (modelName) {
+          badge.textContent = state === 'ok' ? `Ready · ${modelName}` : `Server · ${modelName}`;
+        } else if (state === 'bad') {
+          badge.textContent = 'Server issue · Retry in a moment';
+        } else {
+          badge.textContent = 'Public AI Mode · No API key needed';
+        }
+      }
+
+      // --- Theme Management ---
+      function setTheme(t) {
+        document.documentElement.dataset.theme = t;
+        safeSetItem(THEME_STORAGE, t);
+        $('themeBtn').textContent = t === 'light' ? '☾ Dark' : '☼ Light';
+        const hljsLink = $('hljsTheme');
+        if (hljsLink) {
+          hljsLink.href = t === 'light'
+            ? 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css'
+            : 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css';
+        }
+      }
+      $('themeBtn').addEventListener('click', () => {
+        setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+      });
+      setTheme(safeGetItem(THEME_STORAGE, 'dark'));
+
+      // --- Restore Language & Niche ---
+      const savedLang = safeGetItem(LANG_STORAGE, '');
+      if (savedLang && Array.from($('langSelect').options).some(o => o.value === savedLang)) {
+        $('langSelect').value = savedLang;
+      }
+      $('langSelect').addEventListener('change', () => safeSetItem(LANG_STORAGE, $('langSelect').value));
+
+      $('nicheInput').value = safeGetItem(NICHE_STORAGE, '');
+      $('nicheInput').addEventListener('input', () => safeSetItem(NICHE_STORAGE, $('nicheInput').value));
+
+      // --- Format & Tone Chips ---
+      document.querySelectorAll('.fmt-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.format;
+          if (selectedFormat === val) {
+            selectedFormat = '';
+            btn.classList.remove('bg-accent-soft', 'border-[var(--accent)]', 'text-accent', 'font-semibold');
+          } else {
+            selectedFormat = val;
+            document.querySelectorAll('.fmt-chip').forEach(b => b.classList.remove('bg-accent-soft', 'border-[var(--accent)]', 'text-accent', 'font-semibold'));
+            btn.classList.add('bg-accent-soft', 'border-[var(--accent)]', 'text-accent', 'font-semibold');
+          }
+        });
+      });
+
+      document.querySelectorAll('.tone-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.tone;
+          if (selectedTone === val) {
+            selectedTone = '';
+            btn.classList.remove('bg-accent-soft', 'border-[var(--accent)]', 'text-accent', 'font-semibold');
+          } else {
+            selectedTone = val;
+            document.querySelectorAll('.tone-chip').forEach(b => b.classList.remove('bg-accent-soft', 'border-[var(--accent)]', 'text-accent', 'font-semibold'));
+            btn.classList.add('bg-accent-soft', 'border-[var(--accent)]', 'text-accent', 'font-semibold');
+          }
+        });
+      });
+
+      // --- Sidebar Mobile Toggle ---
+      function toggleSidebar(open) {
+        $('sidebar').classList.toggle('open', open);
+        $('sidebarBackdrop').classList.toggle('hidden', !open);
+      }
+      $('openSidebarBtn').addEventListener('click', () => toggleSidebar(true));
+      $('closeSidebarBtn').addEventListener('click', () => toggleSidebar(false));
+      $('sidebarBackdrop').addEventListener('click', () => toggleSidebar(false));
+
+      // --- Search Toggle ---
+      $('searchToggleBtn').addEventListener('click', () => {
+        useSearch = !useSearch;
+        $('searchToggleBtn').textContent = useSearch ? '🌐 Search: On' : '🌐 Search: Off';
+        $('searchToggleBtn').classList.toggle('text-accent', useSearch);
+        toast(useSearch ? 'Web Search Enabled' : 'Web Search Disabled');
+      });
+
+      // --- Open Analytics & Export Buttons ---
+      $('openAnalyticsBtn').addEventListener('click', () => openModal('analyticsModal'));
+
+      $('exportChatBtn').addEventListener('click', () => {
+        if (messages.length === 0) {
+          toast('Export karne ke liye koi chat nahi hai.');
+          return;
+        }
+        const title = ($('headerTitle').textContent || 'creator-saathi-chat').trim();
+        const safeName = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'creator-saathi-chat';
+        const md = [
+          `# ${title}`,
+          `_Exported from Creator Saathi AI (Vision 7) on ${new Date().toLocaleString()}_`,
+          '',
+          ...messages.map(m => `### ${m.role === 'user' ? 'You' : 'Creator Saathi AI'}\n\n${m.text}\n`)
+        ].join('\n');
+        const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${safeName}.md`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast('Chat exported as .md!');
+      });
+
+      // --- Backend Health Check & Model Selection ---
+      function classifyError(err, status = 0) {
+        const msg = String(err?.message || err || 'Unknown error');
+        if (/failed to fetch|networkerror|load failed/i.test(msg)) {
+          return 'Network Issue: Server tak connection nahi ban paaya. Internet connection ya server status check karein.';
+        }
+        if (status === 429 || /quota|rate limit|too many/i.test(msg)) {
+          return `Rate Limit (429): ${msg}`;
+        }
+        if (status === 503) {
+          return `Server Unavailable (503): ${msg}`;
+        }
+        if (status === 400) {
+          return `Invalid Request (400): ${msg}`;
+        }
+        return `Error (${status || 'API'}): ${msg}`;
+      }
+
+      async function checkServerHealth() {
+        const box = $('serverStatusBox');
+        try {
+          const res = await fetch('/api/health');
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || res.statusText);
+
+          if (Array.isArray(data.models) && data.models.length) {
+            availableModels = data.models;
+          }
+          if (data.model && (!activeModel || !availableModels.includes(activeModel))) {
+            activeModel = data.model;
+            safeSetItem(MODEL_STORAGE, activeModel);
+          }
+          populateModelSelect();
+
+          if (data.configured) {
+            setStatus('ok', 'Online', activeModel || data.model);
+            if (box) {
+              box.className = 'p-3 rounded-xl text-xs border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 leading-relaxed';
+              box.textContent = `✅ Server Online & Ready · Active Model: ${activeModel || data.model}`;
+            }
+          } else {
+            setStatus('warn', 'Key Missing');
+            if (box) {
+              box.className = 'p-3 rounded-xl text-xs border border-amber-500/40 bg-amber-500/10 text-amber-400 leading-relaxed';
+              box.textContent = '⚠️ Server chal raha hai, lekin backend .env mein GEMINI_API_KEY abhi set nahi hui hai.';
+            }
+          }
+        } catch (err) {
+          setStatus('bad', 'Offline');
+          if (box) {
+            box.className = 'p-3 rounded-xl text-xs border border-red-500/40 bg-red-500/10 text-red-400 leading-relaxed';
+            box.textContent = `❌ ${classifyError(err)}`;
+          }
+        }
+      }
+
+      function populateModelSelect() {
+        const wrap = $('modelSelectWrap');
+        const sel = $('modelSelect');
+        if (!availableModels.length) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        sel.innerHTML = availableModels.map(m =>
+          `<option value="${escapeHtml(m)}"${m === activeModel ? ' selected' : ''}>${escapeHtml(m)}</option>`
+        ).join('');
+        wrap.classList.remove('hidden');
+      }
+
+      $('modelSelect').addEventListener('change', () => {
+        activeModel = $('modelSelect').value;
+        safeSetItem(MODEL_STORAGE, activeModel);
+        setStatus('ok', 'Online', activeModel);
+        toast(`Switched to ${activeModel}`);
+      });
+
+      function openSettingsModal() {
+        populateModelSelect();
+        openModal('settingsModal');
+        checkServerHealth();
+      }
+      $('openSettingsBtn').addEventListener('click', openSettingsModal);
+      $('topSettingsBtn').addEventListener('click', openSettingsModal);
+
+      // --- System Prompt Builder ---
+      function buildSystemPrompt() {
+        const lang = $('langSelect').value;
+        const niche = $('nicheInput').value.trim() || 'Not specified yet';
+        const extras = [];
+        if (selectedFormat) extras.push(`Target Format: ${selectedFormat}`);
+        if (selectedTone) extras.push(`Desired Tone: ${selectedTone}`);
+        return [
+          'You are Creator Saathi AI (Vision 7), a friendly, practical teacher and assistant for content creators.',
+          `Default Language: ${lang}. Support Hindi, English, Hinglish and Marathi naturally.`,
+          `Creator Niche: ${niche}.`,
+          ...extras,
+          'Rules:',
+          '- Give direct answers first. Use short paragraphs and simple words a beginner/10-year-old can understand.',
+          '- Avoid excessive headings, fluff, and heavy technical jargon.',
+          '- Give practical examples and clear next steps.',
+          '- Ask only necessary follow-up questions.',
+          '- Never invent channel statistics or claim you have automatic access to YouTube/Instagram.',
+          '- Clearly distinguish facts/evidence from assumptions or suggestions.',
+          '- If asked for a video storyboard/scene plan, explicitly note that this is a text storyboard/prompt plan, not a rendered video file.'
+        ].join('\n');
+      }
+
+      // --- Attachment Handling (Click + Drag & Drop) ---
+      function formatBytes(bytes) {
+        if (!bytes) return '';
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function handleFileSelected(file) {
+        if (!file) return;
+        if (file.size > MAX_FILE_SIZE_BYTES) {
+          toast('File too large! Max 4 MB allowed.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => toast('Failed to read file.');
+
+        if (file.type.startsWith('image/')) {
+          reader.onload = () => {
+            const dataUrl = String(reader.result || '');
+            const commaIdx = dataUrl.indexOf(',');
+            const base64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : '';
+            currentAttachment = { name: file.name, mimeType: file.type, base64, dataUrl, size: file.size, isImage: true };
+            $('attachThumb').src = dataUrl;
+            $('attachThumb').classList.remove('hidden');
+            $('attachIcon').classList.add('hidden');
+            $('attachName').textContent = file.name;
+            $('attachSize').textContent = formatBytes(file.size);
+            $('attachPreview').classList.remove('hidden');
+          };
+          reader.readAsDataURL(file);
+        } else {
+          reader.onload = () => {
+            currentAttachment = { name: file.name, mimeType: file.type || 'text/plain', textContent: String(reader.result || ''), size: file.size, isImage: false };
+            $('attachThumb').classList.add('hidden');
+            $('attachIcon').classList.remove('hidden');
+            $('attachIcon').textContent = '📄';
+            $('attachName').textContent = file.name;
+            $('attachSize').textContent = formatBytes(file.size);
+            $('attachPreview').classList.remove('hidden');
+          };
+          reader.readAsText(file);
+        }
+      }
+
+      $('attachBtn').addEventListener('click', () => $('fileInput').click());
+      $('fileInput').addEventListener('change', e => {
+        handleFileSelected(e.target.files?.[0]);
+        e.target.value = '';
+      });
+
+      $('removeAttachBtn').addEventListener('click', () => {
+        currentAttachment = null;
+        $('attachThumb').src = '';
+        $('attachThumb').classList.add('hidden');
+        $('attachPreview').classList.add('hidden');
+      });
+
+      // Drag & Drop support on chat area
+      const dropZone = $('chatScroll');
+      ['dragenter', 'dragover'].forEach(ev => {
+        dropZone.addEventListener(ev, e => {
+          e.preventDefault();
+          dropZone.classList.add('drop-active');
+        });
+      });
+      ['dragleave', 'drop'].forEach(ev => {
+        dropZone.addEventListener(ev, e => {
+          e.preventDefault();
+          dropZone.classList.remove('drop-active');
+        });
+      });
+      dropZone.addEventListener('drop', e => {
+        const file = e.dataTransfer?.files?.[0];
+        if (file) handleFileSelected(file);
+      });
+
+      // --- Voice Input (Web Speech API) ---
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      function getSpeechLang() {
+        const val = $('langSelect').value;
+        if (val.includes('Marathi')) return 'mr-IN';
+        if (val.includes('Hindi')) return 'hi-IN';
+        if (val.includes('Hinglish')) return 'hi-IN';
+        return 'en-IN';
+      }
+      $('micBtn').addEventListener('click', () => {
+        if (!SpeechRecognition) {
+          toast('Voice input is browser mein supported nahi hai.');
+          return;
+        }
+        if (isListening && speechRec) {
+          speechRec.stop();
+          return;
+        }
+        speechRec = new SpeechRecognition();
+        speechRec.lang = getSpeechLang();
+        speechRec.interimResults = true;
+        speechRec.continuous = false;
+
+        const baseText = $('msgInput').value.trim();
+        speechRec.onstart = () => {
+          isListening = true;
+          $('micBtn').classList.add('mic-active');
+          toast('Listening... boliye');
+        };
+        speechRec.onresult = event => {
+          let transcript = '';
+          for (let i = 0; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+          }
+          $('msgInput').value = baseText ? `${baseText} ${transcript}` : transcript;
+          $('msgInput').style.height = 'auto';
+          $('msgInput').style.height = Math.min($('msgInput').scrollHeight, 160) + 'px';
+        };
+        speechRec.onerror = () => toast('Voice input error. Dobara try karein.');
+        speechRec.onend = () => {
+          isListening = false;
+          $('micBtn').classList.remove('mic-active');
+        };
+        try {
+          speechRec.start();
+        } catch {
+          isListening = false;
+          $('micBtn').classList.remove('mic-active');
+        }
+      });
+
+      // --- Safe HTML, URL & Read-Time Helpers ---
+      function escapeHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      }
+
+      function sanitizeUrl(url) {
+        try {
+          const parsed = new URL(url);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
+          return '#';
+        } catch {
+          return '#';
+        }
+      }
+
+      function renderMarkdownSafe(mdText) {
+        const rawHtml = window.marked
+          ? window.marked.parse(String(mdText || ''))
+          : escapeHtml(mdText).replace(/\n/g, '<br>');
+        if (window.DOMPurify) {
+          return window.DOMPurify.sanitize(rawHtml, { ADD_ATTR: ['target', 'rel'] });
+        }
+        return rawHtml;
+      }
+
+      function estimateReadStats(text) {
+        const cleaned = String(text || '').replace(/```[\s\S]*?```/g, '').trim();
+        const words = cleaned ? cleaned.split(/\s+/).length : 0;
+        if (words < 15) return '';
+        const secs = Math.round((words / SPEAKING_WPM) * 60);
+        const timeStr = secs < 60 ? `~${secs}s` : `~${Math.floor(secs / 60)}m ${secs % 60}s`;
+        return `${words} words · ${timeStr} speak`;
+      }
+
+      function enhanceCodeBlocks(rootEl) {
+        if (!rootEl) return;
+        rootEl.querySelectorAll('pre').forEach(pre => {
+          if (pre.querySelector('.code-copy-btn')) return;
+          const code = pre.querySelector('code');
+          if (code && window.hljs) {
+            try { window.hljs.highlightElement(code); } catch { /* ignore */ }
+          }
+          const langMatch = (code?.className || '').match(/language-([a-z0-9_+-]+)/i);
+          if (langMatch) {
+            const tag = document.createElement('span');
+            tag.className = 'code-lang-tag';
+            tag.textContent = langMatch[1];
+            pre.appendChild(tag);
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'code-copy-btn';
+          btn.textContent = 'Copy';
+          btn.addEventListener('click', () => {
+            copyText(code ? code.textContent : pre.textContent);
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+          });
+          pre.appendChild(btn);
+        });
+        rootEl.querySelectorAll('a').forEach(a => {
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener noreferrer');
+        });
+      }
+
+      function scrollChatToBottom(force = false) {
+        const scroller = $('chatScroll');
+        const distFromBottom = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight;
+        if (force || distFromBottom < 140) {
+          scroller.scrollTop = scroller.scrollHeight;
+        }
+      }
+
+      // --- Rendering Messages ---
+      function renderChat(forceScroll = true) {
+        const container = $('chatContainer');
+        if (messages.length === 0) {
+          $('welcomeScreen').classList.remove('hidden');
+          Array.from(container.children).forEach(ch => {
+            if (ch.id !== 'welcomeScreen') ch.remove();
+          });
+          return;
+        }
+        $('welcomeScreen').classList.add('hidden');
+        Array.from(container.children).forEach(ch => {
+          if (ch.id !== 'welcomeScreen') ch.remove();
+        });
+
+        messages.forEach((m, idx) => {
+          const wrap = document.createElement('div');
+          if (m.role === 'user') {
+            wrap.className = 'flex flex-col items-end gap-1 group';
+            wrap.innerHTML = `
+              <div class="user-bubble rounded-2xl rounded-tr-sm px-4 py-3 max-w-[88%] text-sm md:text-base shadow-sm border border-line">
+                ${m.attachmentName ? `<div class="text-xs opacity-75 mb-1">📎 ${escapeHtml(m.attachmentName)}</div>` : ''}
+                <div class="whitespace-pre-wrap">${escapeHtml(m.text)}</div>
+              </div>
+              <button type="button" class="edit-msg-btn text-[11px] text-sub opacity-0 group-hover:opacity-100 focus:opacity-100 px-2 py-0.5 rounded hover:text-accent transition" data-idx="${idx}">✏️ Edit</button>
+            `;
+          } else {
+            const safeHtml = renderMarkdownSafe(m.text);
+            const stats = estimateReadStats(m.text);
+            const sourcesHtml = m.sources?.length
+              ? `<div class="mt-3 pt-2 border-t border-line flex flex-wrap gap-1.5 text-[11px]">
+                   <span class="text-sub font-semibold">Sources:</span>
+                   ${m.sources.map(s => `<a href="${escapeHtml(sanitizeUrl(s.uri))}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg border border-line text-accent hover:underline">${escapeHtml(s.title)}</a>`).join('')}
+                 </div>`
+              : '';
+            wrap.className = 'flex gap-3 items-start';
+            wrap.innerHTML = `
+              <div class="w-8 h-8 rounded-xl brand-grad text-white flex items-center justify-center shrink-0 text-sm font-bold mt-0.5 shadow-sm">✦</div>
+              <div class="flex-1 min-w-0">
+                <div class="md-body">${safeHtml}</div>
+                ${sourcesHtml}
+                <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-sub">
+                  <button type="button" class="copy-msg-btn px-2 py-1 rounded-lg surface-hover transition" data-idx="${idx}">📋 Copy</button>
+                  <button type="button" class="save-vault-btn px-2 py-1 rounded-lg surface-hover transition" data-idx="${idx}">⭐ Save</button>
+                  <button type="button" class="add-plan-btn px-2 py-1 rounded-lg surface-hover transition" data-idx="${idx}">📅 Plan</button>
+                  <button type="button" class="tp-open-btn px-2 py-1 rounded-lg surface-hover transition" data-idx="${idx}">🎥 Prompt</button>
+                  <button type="button" class="tts-btn px-2 py-1 rounded-lg surface-hover transition" data-idx="${idx}">${speakingIdx === idx ? '⏹ Stop Audio' : '🔊 Listen'}</button>
+                  ${idx === messages.length - 1 ? `<button type="button" class="regen-btn px-2 py-1 rounded-lg surface-hover transition">🔄 Regenerate</button>` : ''}
+                  ${stats ? `<span class="ml-auto text-[11px] opacity-80 px-2 py-0.5 rounded-full bg-accent-soft text-accent">${escapeHtml(stats)}</span>` : ''}
+                </div>
+                ${idx === messages.length - 1 && !isGenerating ? `
+                <div class="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+                  <button type="button" class="followup-chip px-2.5 py-1 rounded-full border border-line surface-elevated hover:border-[var(--accent)] hover:text-accent transition" data-prompt="Isko aur short aur crisp banao (15-20 seconds mein bolne layak).">⚡ Make Shorter</button>
+                  <button type="button" class="followup-chip px-2.5 py-1 rounded-full border border-line surface-elevated hover:border-[var(--accent)] hover:text-accent transition" data-prompt="Iske liye 3 aur zyada catchy, scroll-stopping opening hooks do.">🔥 Stronger Hooks</button>
+                  <button type="button" class="followup-chip px-2.5 py-1 rounded-full border border-line surface-elevated hover:border-[var(--accent)] hover:text-accent transition" data-prompt="Isko upload karne ke liye catchy title, 2-line caption aur 8 relevant hashtags do.">🏷️ Add Title &amp; Tags</button>
+                  <button type="button" class="followup-chip px-2.5 py-1 rounded-full border border-line surface-elevated hover:border-[var(--accent)] hover:text-accent transition" data-prompt="Isko simple, natural English aur simple Hindi dono versions mein convert karo.">🔁 Dual Language</button>
+                </div>` : ''}
+              </div>
+            `;
+          }
+          container.appendChild(wrap);
+        });
+
+        container.querySelectorAll('.md-body').forEach(el => enhanceCodeBlocks(el));
+
+        container.querySelectorAll('.copy-msg-btn').forEach(btn => {
+          btn.addEventListener('click', () => copyText(messages[Number(btn.dataset.idx)].text));
+        });
+        container.querySelectorAll('.edit-msg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (isGenerating) return;
+            const i = Number(btn.dataset.idx);
+            const target = messages[i];
+            if (!target) return;
+            $('msgInput').value = target.text;
+            $('msgInput').style.height = 'auto';
+            $('msgInput').style.height = Math.min($('msgInput').scrollHeight, 160) + 'px';
+            messages = messages.slice(0, i);
+            renderChat(true);
+            $('msgInput').focus();
+            toast('Message edited — press Send');
+          });
+        });
+        const regen = container.querySelector('.regen-btn');
+        if (regen) regen.addEventListener('click', () => regenerateLast());
+        container.querySelectorAll('.save-vault-btn').forEach(btn => {
+          btn.addEventListener('click', () => saveToVault(messages[Number(btn.dataset.idx)].text));
+        });
+        container.querySelectorAll('.tp-open-btn').forEach(btn => {
+          btn.addEventListener('click', () => openTeleprompter(messages[Number(btn.dataset.idx)].text));
+        });
+        container.querySelectorAll('.tts-btn').forEach(btn => {
+          btn.addEventListener('click', () => toggleReadAloud(Number(btn.dataset.idx), messages[Number(btn.dataset.idx)].text));
+        });
+        container.querySelectorAll('.add-plan-btn').forEach(btn => {
+          btn.addEventListener('click', () => addMessageToPlanner(messages[Number(btn.dataset.idx)].text));
+        });
+        container.querySelectorAll('.followup-chip').forEach(btn => {
+          btn.addEventListener('click', () => sendMessage(btn.dataset.prompt));
+        });
+
+        scrollChatToBottom(forceScroll);
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            toast('Copied!');
+            return;
+          } catch {
+            // fallback
+          }
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          toast('Copied!');
+        } catch {
+          toast('Copy failed');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // --- Send & Stream Call to Gemini ---
+      async function sendMessage(overrideText = null) {
+        if (isGenerating) return;
+        const input = $('msgInput');
+        const text = (overrideText !== null ? overrideText : input.value).trim();
+        if (!text && !currentAttachment) return;
+
+        const attachCopy = currentAttachment ? { ...currentAttachment } : null;
+        lastUserAttachment = attachCopy;
+        if (overrideText === null) input.value = '';
+        input.style.height = 'auto';
+        currentAttachment = null;
+        $('attachThumb').src = '';
+        $('attachThumb').classList.add('hidden');
+        $('attachPreview').classList.add('hidden');
+
+        messages.push({ role: 'user', text: text || '(Sent an attachment)', attachmentName: attachCopy?.name });
+        renderChat(true);
+
+        await runGeneration(attachCopy);
+      }
+
+      async function regenerateLast() {
+        if (isGenerating || messages.length === 0) return;
+        if (messages[messages.length - 1].role === 'model') messages.pop();
+        renderChat(true);
+        await runGeneration(lastUserAttachment);
+      }
+
+      function extractSources(cand) {
+        const chunkSources = (cand?.groundingMetadata?.groundingChunks || [])
+          .map(c => ({ uri: c.web?.uri, title: c.web?.title }))
+          .filter(s => s.uri && s.title);
+        const legacySources = (cand?.groundingMetadata?.groundingAttributions || [])
+          .map(a => ({ uri: a.web?.uri, title: a.web?.title }))
+          .filter(s => s.uri && s.title);
+        const raw = chunkSources.length ? chunkSources : legacySources;
+        const seen = new Set();
+        return raw.filter(s => {
+          if (seen.has(s.uri)) return false;
+          seen.add(s.uri);
+          return true;
+        });
+      }
+
+      $('stopBtn').addEventListener('click', () => {
+        if (activeAbortController) {
+          activeAbortController.abort();
+        }
+      });
+
+      async function runGeneration(attachCopy) {
+        isGenerating = true;
+        activeAbortController = new AbortController();
+        $('sendBtn').classList.add('hidden');
+        $('stopBtn').classList.remove('hidden');
+
+        const streamWrap = document.createElement('div');
+        streamWrap.id = 'streamingBubble';
+        streamWrap.className = 'flex gap-3 items-start';
+        streamWrap.innerHTML = `
+          <div class="w-8 h-8 rounded-xl brand-grad text-white flex items-center justify-center shrink-0 text-sm font-bold mt-0.5 animate-pulse">✦</div>
+          <div class="flex-1 min-w-0">
+            <div id="streamingText" class="md-body stream-cursor text-sub">Soch raha hoon...</div>
+          </div>
+        `;
+        $('chatContainer').appendChild(streamWrap);
+        scrollChatToBottom(true);
+
+        const apiContents = messages.map((m, i) => {
+          const parts = [{ text: m.text }];
+          if (attachCopy && i === messages.length - 1 && m.role === 'user') {
+            if (attachCopy.isImage && attachCopy.base64) {
+              parts.push({ inline_data: { mime_type: attachCopy.mimeType, data: attachCopy.base64 } });
+            } else if (attachCopy.textContent) {
+              parts.push({ text: `\n\n[Attached File: ${attachCopy.name}]\n${attachCopy.textContent.slice(0, 12000)}` });
+            }
+          }
+          return { role: m.role, parts };
+        });
+
+        const payload = {
+          model: activeModel || undefined,
+          contents: apiContents,
+          systemInstruction: { parts: [{ text: buildSystemPrompt() }] },
+          generationConfig: { temperature: 0.7, maxOutputTokens: 4096 }
+        };
+        if (useSearch) payload.tools = [{ google_search: {} }];
+
+        let accumulated = '';
+        let sources = [];
+
+        try {
+          const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: activeAbortController.signal
+          });
+
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(classifyError((typeof errData.error === 'string' ? errData.error : errData.error?.message) || res.statusText, res.status));
+          }
+
+          if (!res.body) {
+            throw new Error('Streaming unavailable');
+          }
+
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = '';
+          const streamEl = $('streamingText');
+
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split(/\r?\n/);
+            buffer = lines.pop() || '';
+
+            for (const line of lines) {
+              const trimmed = line.trim();
+              if (!trimmed.startsWith('data:')) continue;
+              const jsonStr = trimmed.slice(5).trim();
+              if (!jsonStr || jsonStr === '[DONE]') continue;
+              try {
+                const chunk = JSON.parse(jsonStr);
+                const cand = chunk.candidates?.[0];
+                const partText = (cand?.content?.parts || []).map(p => p.text || '').join('');
+                if (partText) {
+                  accumulated += partText;
+                  if (streamEl) {
+                    streamEl.classList.remove('text-sub');
+                    streamEl.innerHTML = renderMarkdownSafe(accumulated);
+                    scrollChatToBottom(false);
+                  }
+                }
+                const found = extractSources(cand);
+                if (found.length) sources = found;
+              } catch {
+                // ignore partial/malformed SSE chunk
+              }
+            }
+          }
+
+          messages.push({ role: 'model', text: accumulated.trim() || 'Empty response received.', sources });
+          setStatus('ok', 'Online', activeModel);
+          saveCurrentChat();
+        } catch (err) {
+          if (err.name === 'AbortError') {
+            messages.push({
+              role: 'model',
+              text: (accumulated.trim() ? accumulated.trim() + '\n\n' : '') + '_(Generation stopped)_',
+              sources
+            });
+            saveCurrentChat();
+            toast('Stopped');
+          } else {
+            messages.push({
+              role: 'model',
+              text: `⚠️ **Connection / API Issue**\n\n${err.message}\n\nThodi der baad retry karein ya **Backup & Server** button par status check karein.`
+            });
+            setStatus('bad', 'Server Issue');
+          }
+        } finally {
+          const sb = $('streamingBubble');
+          if (sb) sb.remove();
+          activeAbortController = null;
+          isGenerating = false;
+          $('stopBtn').classList.add('hidden');
+          $('sendBtn').classList.remove('hidden');
+          renderChat(true);
+        }
+      }
+
+      // --- Chat History Persistence & Search ---
+      function saveCurrentChat() {
+        if (messages.length === 0) return;
+        const title = (messages[0].text || 'New Chat').slice(0, 34);
+        if (!currentChatId) currentChatId = Date.now().toString();
+        const existingIdx = chats.findIndex(c => c.id === currentChatId);
+        const item = { id: currentChatId, title, messages: messages.slice(-40), updatedAt: Date.now() };
+        if (existingIdx >= 0) chats[existingIdx] = item;
+        else chats.unshift(item);
+        chats = chats.slice(0, 20);
+        safeSetItem(CHATS_STORAGE, JSON.stringify(chats));
+        renderHistory();
+      }
+
+      function renderHistory() {
+        const list = $('historyList');
+        const query = ($('historySearch').value || '').trim().toLowerCase();
+        $('clearAllChatsBtn').classList.toggle('hidden', chats.length === 0);
+
+        const filtered = query
+          ? chats.filter(c => (c.title || '').toLowerCase().includes(query) || (c.messages || []).some(m => (m.text || '').toLowerCase().includes(query)))
+          : chats;
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="text-xs italic opacity-75 px-1">${chats.length ? 'No matching chats.' : 'No saved chats yet.'}</div>`;
+          return;
+        }
+        list.innerHTML = filtered.map(c => `
+          <div class="group flex items-center gap-1 rounded-lg surface-hover pr-1 ${c.id === currentChatId ? 'bg-accent-soft text-accent font-semibold' : ''}">
+            <button type="button" data-cid="${escapeHtml(c.id)}" class="hist-btn flex-1 text-left px-2 py-1.5 truncate text-xs">${escapeHtml(c.title)}</button>
+            <button type="button" data-del-cid="${escapeHtml(c.id)}" class="del-hist-btn opacity-60 hover:opacity-100 text-red-400 text-[11px] px-1.5 py-0.5 rounded" title="Delete chat" aria-label="Delete chat">✕</button>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('.hist-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const found = chats.find(c => c.id === b.dataset.cid);
+            if (!found) return;
+            currentChatId = found.id;
+            messages = [...found.messages];
+            lastUserAttachment = null;
+            $('headerTitle').textContent = found.title;
+            renderChat(true);
+            renderHistory();
+            toggleSidebar(false);
+          });
+        });
+
+        list.querySelectorAll('.del-hist-btn').forEach(b => {
+          b.addEventListener('click', e => {
+            e.stopPropagation();
+            const delId = b.dataset.delCid;
+            chats = chats.filter(c => c.id !== delId);
+            safeSetItem(CHATS_STORAGE, JSON.stringify(chats));
+            if (currentChatId === delId) {
+              currentChatId = null;
+              messages = [];
+              lastUserAttachment = null;
+              $('headerTitle').textContent = 'Creator Saathi AI';
+              renderChat(true);
+            }
+            renderHistory();
+            toast('Chat deleted');
+          });
+        });
+      }
+
+      $('historySearch').addEventListener('input', renderHistory);
+
+      $('clearAllChatsBtn').addEventListener('click', () => openModal('confirmClearModal'));
+      $('confirmClearBtn').addEventListener('click', () => {
+        chats = [];
+        currentChatId = null;
+        messages = [];
+        lastUserAttachment = null;
+        safeRemoveItem(CHATS_STORAGE);
+        $('headerTitle').textContent = 'Creator Saathi AI';
+        closeModal('confirmClearModal');
+        renderHistory();
+        renderChat(true);
+        toast('All chats cleared');
+      });
+
+      $('newChatBtn').addEventListener('click', () => {
+        currentChatId = null;
+        messages = [];
+        lastUserAttachment = null;
+        $('headerTitle').textContent = 'Creator Saathi AI';
+        renderChat(true);
+        renderHistory();
+        toggleSidebar(false);
+      });
+
+      // --- Creator Tools Buttons ---
+      const toolPrompts = {
+        ideas: 'Mere niche ke liye 5 simple aur viral video ideas do. Har idea ke saath 1-line reason do ki woh kyun chalega.',
+        script: 'Ek easy 30-second video script likho (Hook + Main Point + Ending). Topic poochho agar maine nahi bataya.',
+        hook: 'Mere next video ke liye 5 catchy starting hooks likho jo pehle 3 seconds mein audience ko rok sakein.',
+        thumbnail: 'Mere next video ke liye 3 clickable thumbnail concepts do (Short text overlay + visual idea + emotion). Topic poochho agar nahi bataya.',
+        caption: 'Ek video ke liye simple, friendly caption aur 8 relevant hashtags do.',
+        replies: 'Audience engagement badhane ke liye 3 catchy pinned comment ideas aur 5 friendly comment reply templates do.',
+        video: 'Ek simple 3-scene video storyboard plan banao (9:16 vertical) aur har scene ke liye copy-paste AI video prompt do. Clear batana ki yeh text plan hai, rendered video nahi.',
+        checkup: null
+      };
+
+      document.querySelectorAll('.tool-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.tool;
+          toggleSidebar(false);
+          if (t === 'checkup') {
+            openModal('analyticsModal');
+            return;
+          }
+          sendMessage(toolPrompts[t]);
+        });
+      });
+
+      document.querySelectorAll('.quick-prompt').forEach(btn => {
+        btn.addEventListener('click', () => sendMessage(btn.dataset.quick));
+      });
+      document.querySelectorAll('[data-tool-open]').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.dataset.toolOpen));
+      });
+
+      // --- Manual Analytics Instant Calculator + Submit ---
+      function updateEngagementCalc() {
+        const views = Number($('anViews').value);
+        const likes = Number($('anLikes').value);
+        const box = $('anCalcBox');
+        if (views > 0 && $('anLikes').value.trim() !== '' && likes >= 0) {
+          const rate = (likes / views) * 100;
+          $('anCalcValue').textContent = `${rate.toFixed(1)}%`;
+          let note = 'Solid baseline — compare against your own top 3 videos.';
+          if (rate >= 6) note = 'Strong like-to-view ratio! Audience genuinely likes this topic.';
+          else if (rate < 2) note = 'Low like ratio — try a clearer hook or direct question/CTA.';
+          $('anCalcNote').textContent = note;
+          box.classList.remove('hidden');
+        } else {
+          box.classList.add('hidden');
+        }
+      }
+      $('anViews').addEventListener('input', updateEngagementCalc);
+      $('anLikes').addEventListener('input', updateEngagementCalc);
+
+      $('runAnalyticsBtn').addEventListener('click', () => {
+        const niche = $('anNiche').value.trim() || $('nicheInput').value.trim() || 'General';
+        const plat = $('anPlatform').value;
+        const views = $('anViews').value.trim() || 'Not provided';
+        const likes = $('anLikes').value.trim() || 'Not provided';
+        const eng = $('anEng').value.trim() || 'Not provided';
+        const notes = $('anNotes').value.trim() || 'No extra notes';
+        const rateText = (Number(views) > 0 && $('anLikes').value.trim() !== '')
+          ? `${((Number(likes) / Number(views)) * 100).toFixed(1)}% (Likes ÷ Views)`
+          : 'Not calculated';
+        closeModal('analyticsModal');
+        const prompt = `Manual Channel Check-up Request (NO auto account connection):\n- Niche: ${niche}\n- Platform: ${plat}\n- Avg Views (last 5 videos): ${views}\n- Avg Likes: ${likes}\n- Engagement Rate: ${rateText}\n- Comments / Shares: ${eng}\n- Notes / Retention / Comparison: ${notes}\n\nPlease analyze what is actually working based on my numbers, identify likely problems, clearly separate facts from guesses, and suggest 2 practical experiments I can test next.`;
+        sendMessage(prompt);
+      });
+
+      // --- Input Events ---
+      $('sendBtn').addEventListener('click', () => sendMessage());
+      $('msgInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+      $('msgInput').addEventListener('input', function () {
+        this.style.height = 'auto';
+        this.style.height = Math.min(this.scrollHeight, 160) + 'px';
+      });
+
+      // --- Script Vault ---
+      function updateVaultBadges() {
+        const count = vault.length;
+        ['sidebarVaultCount', 'headerVaultCount'].forEach(id => {
+          const el = $(id);
+          if (!el) return;
+          el.textContent = String(count);
+          el.classList.toggle('hidden', count === 0);
+        });
+      }
+
+      function saveToVault(text) {
+        const clean = String(text || '').trim();
+        if (!clean) return;
+        const firstLine = clean.split('\n').find(l => l.trim()) || 'Saved Script';
+        const title = firstLine.replace(/^[#*\->\s]+/, '').slice(0, 48) || 'Saved Script';
+        vault.unshift({
+          id: Date.now().toString(),
+          title,
+          text: clean,
+          savedAt: new Date().toLocaleDateString()
+        });
+        vault = vault.slice(0, 50);
+        safeSetItem(VAULT_STORAGE, JSON.stringify(vault));
+        updateVaultBadges();
+        toast('Saved to Script Vault! ⭐');
+      }
+
+      function renderVault() {
+        const list = $('vaultList');
+        const q = ($('vaultSearch').value || '').trim().toLowerCase();
+        const filtered = q
+          ? vault.filter(v => (v.title || '').toLowerCase().includes(q) || (v.text || '').toLowerCase().includes(q))
+          : vault;
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="text-sm text-sub italic text-center py-8">${vault.length ? 'Koi matching script nahi mili.' : 'Abhi koi script save nahi hai. Kisi bhi AI reply par <strong>⭐ Save</strong> dabao!'}</div>`;
+          return;
+        }
+        list.innerHTML = filtered.map(v => {
+          const stats = estimateReadStats(v.text) || '';
+          const preview = v.text.replace(/[#*`]/g, '').slice(0, 140);
+          return `
+            <div class="p-3.5 rounded-xl border border-line surface-elevated space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold text-sm truncate">${escapeHtml(v.title)}</div>
+                  <div class="text-[11px] text-sub">${escapeHtml(v.savedAt || '')}${stats ? ' · ' + escapeHtml(stats) : ''}</div>
+                </div>
+                <button type="button" data-del-vid="${escapeHtml(v.id)}" class="vault-del-btn text-red-400 hover:bg-red-500/10 px-2 py-1 rounded-lg text-xs shrink-0" aria-label="Delete saved script">✕</button>
+              </div>
+              <div class="text-xs text-sub line-clamp-2 whitespace-pre-wrap">${escapeHtml(preview)}${v.text.length > 140 ? '…' : ''}</div>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <button type="button" data-tp-vid="${escapeHtml(v.id)}" class="vault-tp-btn px-2.5 py-1 rounded-lg brand-grad text-white text-xs font-semibold">🎥 Teleprompter</button>
+                <button type="button" data-copy-vid="${escapeHtml(v.id)}" class="vault-copy-btn px-2.5 py-1 rounded-lg border border-line surface-hover text-xs font-semibold">📋 Copy</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.vault-del-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            vault = vault.filter(x => x.id !== b.dataset.delVid);
+            safeSetItem(VAULT_STORAGE, JSON.stringify(vault));
+            updateVaultBadges();
+            renderVault();
+            toast('Removed from Vault');
+          });
+        });
+        list.querySelectorAll('.vault-copy-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const item = vault.find(x => x.id === b.dataset.copyVid);
+            if (item) copyText(item.text);
+          });
+        });
+        list.querySelectorAll('.vault-tp-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const item = vault.find(x => x.id === b.dataset.tpVid);
+            if (item) {
+              closeModal('vaultModal');
+              openTeleprompter(item.text, item.title);
+            }
+          });
+        });
+      }
+
+      function openVault() {
+        toggleSidebar(false);
+        renderVault();
+        openModal('vaultModal');
+      }
+      $('openVaultBtn').addEventListener('click', openVault);
+      $('sidebarVaultBtn').addEventListener('click', openVault);
+      $('vaultSearch').addEventListener('input', renderVault);
+
+      // --- Studio Teleprompter ---
+      function cleanForPrompter(text) {
+        return String(text || '')
+          .replace(/```[\s\S]*?```/g, '')
+          .replace(/^#{1,6}\s*/gm, '')
+          .replace(/\*\*(.*?)\*\*/g, '$1')
+          .replace(/\*(.*?)\*/g, '$1')
+          .replace(/`([^`]+)`/g, '$1')
+          .replace(/\n{3,}/g, '\n\n')
+          .trim();
+      }
+
+      function stopTeleprompter() {
+        tpPlaying = false;
+        if (tpRafId) {
+          cancelAnimationFrame(tpRafId);
+          tpRafId = null;
+        }
+        const btn = $('tpPlayBtn');
+        if (btn) btn.textContent = '▶ Play';
+      }
+
+      function tpTick(now) {
+        if (!tpPlaying) return;
+        const dt = tpLastTime ? (now - tpLastTime) / 1000 : 0;
+        tpLastTime = now;
+        const speed = Number($('tpSpeed').value) || 3;
+        const scroller = $('tpScrollArea');
+        scroller.scrollTop += speed * 18 * dt;
+        if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) {
+          stopTeleprompter();
+          toast('Script finished! 🎬');
+          return;
+        }
+        tpRafId = requestAnimationFrame(tpTick);
+      }
+
+      function openTeleprompter(text, title = 'Teleprompter Studio') {
+        stopTeleprompter();
+        const cleaned = cleanForPrompter(text);
+        $('tpTitle').textContent = title;
+        $('tpText').textContent = cleaned || 'Empty script.';
+        $('tpDuration').textContent = estimateReadStats(cleaned) || '';
+        $('tpScrollArea').scrollTop = 0;
+        openModal('teleprompterModal');
+      }
+
+      $('tpPlayBtn').addEventListener('click', () => {
+        if (tpPlaying) {
+          stopTeleprompter();
+        } else {
+          tpPlaying = true;
+          tpLastTime = 0;
+          $('tpPlayBtn').textContent = '⏸ Pause';
+          tpRafId = requestAnimationFrame(tpTick);
+        }
+      });
+      $('tpRestartBtn').addEventListener('click', () => {
+        stopTeleprompter();
+        $('tpScrollArea').scrollTop = 0;
+      });
+      $('tpMirrorBtn').addEventListener('click', () => {
+        tpMirrored = !tpMirrored;
+        $('tpText').classList.toggle('teleprompter-mirror', tpMirrored);
+        $('tpMirrorBtn').classList.toggle('bg-purple-600/40', tpMirrored);
+      });
+      $('tpSpeed').addEventListener('input', () => {
+        $('tpSpeedVal').textContent = $('tpSpeed').value;
+      });
+      $('tpFontSize').addEventListener('input', () => {
+        const px = $('tpFontSize').value;
+        $('tpFontSizeVal').textContent = `${px}px`;
+        $('tpText').style.fontSize = `${px}px`;
+      });
+      $('tpCloseBtn').addEventListener('click', stopTeleprompter);
+
+      // --- Read Aloud (Browser SpeechSynthesis) ---
+      function toggleReadAloud(idx, text) {
+        if (!('speechSynthesis' in window)) {
+          toast('Read aloud is browser mein supported nahi hai.');
+          return;
+        }
+        const synth = window.speechSynthesis;
+        if (speakingIdx === idx && synth.speaking) {
+          synth.cancel();
+          speakingIdx = -1;
+          renderChat(false);
+          return;
+        }
+        synth.cancel();
+        const cleaned = cleanForPrompter(text);
+        if (!cleaned) return;
+        const utter = new SpeechSynthesisUtterance(cleaned);
+        utter.lang = getSpeechLang();
+        utter.rate = 1.0;
+        speakingIdx = idx;
+        utter.onend = () => {
+          speakingIdx = -1;
+          renderChat(false);
+        };
+        utter.onerror = () => {
+          speakingIdx = -1;
+          renderChat(false);
+        };
+        renderChat(false);
+        synth.speak(utter);
+      }
+
+      // --- Content Planner ---
+      function updatePlannerBadges() {
+        const activeCount = plannerItems.filter(p => p.status !== 'Published').length;
+        ['sidebarPlannerCount', 'headerPlannerCount'].forEach(id => {
+          const el = $(id);
+          if (!el) return;
+          el.textContent = String(activeCount);
+          el.classList.toggle('hidden', activeCount === 0);
+        });
+      }
+
+      function savePlanner() {
+        safeSetItem(PLANNER_STORAGE, JSON.stringify(plannerItems));
+        updatePlannerBadges();
+      }
+
+      function addMessageToPlanner(text) {
+        const clean = String(text || '').trim();
+        if (!clean) return;
+        const firstLine = clean.split('\n').find(l => l.trim()) || 'Video Idea';
+        const title = firstLine.replace(/^[#*\->\s]+/, '').slice(0, 60) || 'Video Idea';
+        const platform = selectedFormat.includes('Reels') ? 'IG Reels'
+          : selectedFormat.includes('Long') ? 'Long Video'
+          : selectedFormat.includes('Carousel') ? 'Carousel'
+          : 'YT Shorts';
+        plannerItems.unshift({
+          id: Date.now().toString(),
+          title,
+          platform,
+          date: '',
+          status: 'Idea'
+        });
+        savePlanner();
+        toast('Added to Content Planner! 📅');
+      }
+
+      function statusBadgeClass(status) {
+        if (status === 'Published') return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+        if (status === 'Filming') return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+        if (status === 'Scripting') return 'bg-blue-500/15 text-blue-400 border-blue-500/30';
+        return 'bg-amber-500/15 text-amber-400 border-amber-500/30';
+      }
+
+      function renderPlanner() {
+        $('plCountTotal').textContent = String(plannerItems.length);
+        $('plCountIdea').textContent = String(plannerItems.filter(p => p.status === 'Idea').length);
+        $('plCountProg').textContent = String(plannerItems.filter(p => p.status === 'Scripting' || p.status === 'Filming').length);
+        $('plCountDone').textContent = String(plannerItems.filter(p => p.status === 'Published').length);
+
+        const list = $('plannerList');
+        const filtered = plannerFilter === 'all'
+          ? plannerItems
+          : plannerItems.filter(p => p.status === plannerFilter);
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="text-sm text-sub italic text-center py-8">${plannerItems.length ? 'Is status mein koi video nahi hai.' : 'Abhi koi video planned nahi hai. Upar se apna pehla video idea add karo!'}</div>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map(p => `
+          <div class="p-3 rounded-xl border border-line surface-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0 flex-1">
+              <div class="font-semibold text-sm truncate">${escapeHtml(p.title)}</div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-sub">
+                <span class="px-1.5 py-0.5 rounded bg-accent-soft text-accent font-medium">${escapeHtml(p.platform || 'YT Shorts')}</span>
+                ${p.date ? `<span>📅 ${escapeHtml(p.date)}</span>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+              <select data-pl-status="${escapeHtml(p.id)}" class="pl-status-sel text-[11px] font-semibold rounded-lg border px-2 py-1 outline-none ${statusBadgeClass(p.status)}" aria-label="Change video status">
+                <option value="Idea"${p.status === 'Idea' ? ' selected' : ''}>Idea</option>
+                <option value="Scripting"${p.status === 'Scripting' ? ' selected' : ''}>Scripting</option>
+                <option value="Filming"${p.status === 'Filming' ? ' selected' : ''}>Filming</option>
+                <option value="Published"${p.status === 'Published' ? ' selected' : ''}>Published</option>
+              </select>
+              <button type="button" data-pl-script="${escapeHtml(p.id)}" class="pl-script-btn px-2 py-1 rounded-lg brand-grad text-white text-[11px] font-semibold" title="Ask AI to write script">✨ Script</button>
+              <button type="button" data-pl-del="${escapeHtml(p.id)}" class="pl-del-btn text-red-400 hover:bg-red-500/10 px-2 py-1 rounded-lg text-xs" aria-label="Delete planned video">✕</button>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('.pl-status-sel').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const item = plannerItems.find(x => x.id === sel.dataset.plStatus);
+            if (item) {
+              item.status = sel.value;
+              savePlanner();
+              renderPlanner();
+            }
+          });
+        });
+        list.querySelectorAll('.pl-script-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const item = plannerItems.find(x => x.id === b.dataset.plScript);
+            if (!item) return;
+            closeModal('plannerModal');
+            sendMessage(`Is planned video ke liye ek catchy ${item.platform} script likho (Hook + Main Points + CTA): "${item.title}"`);
+          });
+        });
+        list.querySelectorAll('.pl-del-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            plannerItems = plannerItems.filter(x => x.id !== b.dataset.plDel);
+            savePlanner();
+            renderPlanner();
+            toast('Removed from Planner');
+          });
+        });
+      }
+
+      function openPlanner() {
+        toggleSidebar(false);
+        renderPlanner();
+        openModal('plannerModal');
+      }
+      $('openPlannerBtn').addEventListener('click', openPlanner);
+      $('sidebarPlannerBtn').addEventListener('click', openPlanner);
+
+      $('plAddBtn').addEventListener('click', () => {
+        const title = $('plTitleInput').value.trim();
+        if (!title) {
+          toast('Pehle video ka title likho!');
+          $('plTitleInput').focus();
+          return;
+        }
+        plannerItems.unshift({
+          id: Date.now().toString(),
+          title,
+          platform: $('plPlatformInput').value,
+          date: $('plDateInput').value,
+          status: 'Idea'
+        });
+        $('plTitleInput').value = '';
+        savePlanner();
+        renderPlanner();
+        toast('Video added to Planner! 📅');
+      });
+      $('plTitleInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') $('plAddBtn').click();
+      });
+
+      document.querySelectorAll('.pl-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          plannerFilter = btn.dataset.plFilter;
+          document.querySelectorAll('.pl-filter-btn').forEach(b => {
+            b.className = 'pl-filter-btn px-3 py-1 rounded-full border border-line surface-elevated';
+          });
+          btn.className = 'pl-filter-btn px-3 py-1 rounded-full bg-accent-soft text-accent font-semibold border border-[var(--accent)]';
+          renderPlanner();
+        });
+      });
+
+      // --- Creator Studio (Thumbnail Preview, Title Checker & Upload Checklist) ---
+      const THUMB_THEMES = {
+        neon: { bg1: '#1b1038', bg2: '#090b14', accent: '#a855f7', text: '#ffffff', sub: '#c4b5fd' },
+        fire: { bg1: '#7f1d1d', bg2: '#140808', accent: '#f97316', text: '#ffffff', sub: '#fed7aa' },
+        sunset: { bg1: '#9a3412', bg2: '#3b0764', accent: '#facc15', text: '#ffffff', sub: '#fde68a' },
+        ocean: { bg1: '#0c4a6e', bg2: '#090d16', accent: '#38bdf8', text: '#ffffff', sub: '#bae6fd' },
+        clean: { bg1: '#ffffff', bg2: '#e2e8f0', accent: '#6246ea', text: '#0f172a', sub: '#475569' }
+      };
+
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const words = String(text || '').split(/\s+/).filter(Boolean);
+        const lines = [];
+        let current = '';
+        for (const w of words) {
+          const test = current ? `${current} ${w}` : w;
+          if (ctx.measureText(test).width > maxWidth && current) {
+            lines.push(current);
+            current = w;
+          } else {
+            current = test;
+          }
+        }
+        if (current) lines.push(current);
+        return lines;
+      }
+
+      function drawThumbCanvas() {
+        const canvas = $('thumbCanvas');
+        if (!canvas) return;
+        const isVert = thumbRatio === '9:16';
+        canvas.width = isVert ? 360 : 640;
+        canvas.height = isVert ? 640 : 360;
+        const w = canvas.width;
+        const h = canvas.height;
+        const ctx = canvas.getContext('2d');
+        const theme = THUMB_THEMES[$('thStyleSelect').value] || THUMB_THEMES.neon;
+
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, theme.bg1);
+        grad.addColorStop(1, theme.bg2);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Glow accent circle
+        const glow = ctx.createRadialGradient(w * 0.8, h * 0.22, 10, w * 0.8, h * 0.22, Math.max(w, h) * 0.5);
+        glow.addColorStop(0, theme.accent + '55');
+        glow.addColorStop(1, 'transparent');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        // Accent border bar
+        ctx.fillStyle = theme.accent;
+        ctx.fillRect(0, 0, w, 6);
+
+        const mainText = ($('thTextInput').value || 'YOUR HOOK HERE').toUpperCase();
+        const subText = ($('thSubInput').value || '').trim();
+        const fontSize = isVert ? 54 : 62;
+        ctx.font = `900 ${fontSize}px Inter, system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const lines = wrapCanvasText(ctx, mainText, w * 0.84);
+        const lineH = fontSize * 1.15;
+        const totalH = lines.length * lineH;
+        const startY = h / 2 - totalH / 2 + lineH / 2 - (subText ? 18 : 0);
+
+        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+        ctx.shadowBlur = 16;
+        ctx.fillStyle = theme.text;
+        lines.forEach((line, i) => ctx.fillText(line, w / 2, startY + i * lineH));
+
+        ctx.shadowBlur = 0;
+        if (subText) {
+          ctx.font = `700 ${isVert ? 22 : 24}px Inter, system-ui, sans-serif`;
+          ctx.fillStyle = theme.sub;
+          ctx.fillText(subText, w / 2, startY + lines.length * lineH + 14);
+        }
+      }
+
+      function updateTitleChecker() {
+        const title = ($('titleCheckInput').value || '').trim();
+        const len = title.length;
+        $('titleCharCount').textContent = `${len} / 60 chars`;
+        if (!len) {
+          $('titleScoreNum').textContent = '--';
+          $('titleScoreVerdict').textContent = 'Upar title type karo!';
+          $('titleChecksList').innerHTML = '';
+          return;
+        }
+        const checks = [
+          { ok: len >= 20 && len <= 65, label: `Length sweet spot (20–65 chars, abhi ${len})` },
+          { ok: /\d/.test(title), label: 'Number ya year included (e.g. 5 tips, 2026)' },
+          { ok: /(secret|mistake|stop|why|how|best|free|viral|truth|hack|tips|kyun|kaise|mat|galti|free)/i.test(title), label: 'Curiosity ya power word present' },
+          { ok: !/^[A-Z\s0-9!?.,-]+$/.test(title) || len < 25, label: 'Readable casing (all-caps spam nahi)' },
+          { ok: /[?!()|]/.test(title), label: 'Visual hook punctuation ( ?, !, (), | )' }
+        ];
+        const passed = checks.filter(c => c.ok).length;
+        const score = Math.round((passed / checks.length) * 100);
+        $('titleScoreNum').textContent = `${score}`;
+        $('titleScoreVerdict').textContent = score >= 80 ? 'Strong & catchy title!' : score >= 50 ? 'Good — 1-2 tweaks se aur better hoga' : 'Needs stronger hook & clarity';
+        $('titleChecksList').innerHTML = checks.map(c => `
+          <div class="p-2.5 rounded-xl border border-line surface-elevated flex items-center gap-2 ${c.ok ? 'text-emerald-400' : 'text-sub'}">
+            <span>${c.ok ? '✅' : '○'}</span>
+            <span>${escapeHtml(c.label)}</span>
+          </div>
+        `).join('');
+      }
+
+      function renderChecklist() {
+        const list = $('clItemsList');
+        const checkedSet = new Set(Array.isArray(checklistState) ? checklistState : []);
+        const doneCount = CHECKLIST_LABELS.filter((_, i) => checkedSet.has(i)).length;
+        const total = CHECKLIST_LABELS.length;
+        $('clProgressText').textContent = `${doneCount} / ${total}`;
+        $('clProgressBar').style.width = `${Math.round((doneCount / total) * 100)}%`;
+
+        list.innerHTML = CHECKLIST_LABELS.map((label, idx) => {
+          const isDone = checkedSet.has(idx);
+          return `
+            <label class="flex items-center gap-3 p-3 rounded-xl border border-line surface-elevated cursor-pointer hover:border-[var(--accent)] transition text-xs sm:text-sm ${isDone ? 'opacity-70 line-through' : ''}">
+              <input type="checkbox" data-cl-idx="${idx}" class="cl-check accent-purple-500 w-4 h-4 shrink-0"${isDone ? ' checked' : ''}>
+              <span>${escapeHtml(label)}</span>
+            </label>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.cl-check').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const i = Number(cb.dataset.clIdx);
+            const next = new Set(Array.isArray(checklistState) ? checklistState : []);
+            if (cb.checked) next.add(i);
+            else next.delete(i);
+            checklistState = Array.from(next);
+            safeSetItem(CHECKLIST_STORAGE, JSON.stringify(checklistState));
+            renderChecklist();
+          });
+        });
+      }
+
+      function openStudio(tab = 'thumb') {
+        toggleSidebar(false);
+        switchStudioTab(tab);
+        openModal('studioModal');
+      }
+
+      function switchStudioTab(tab) {
+        const map = { thumb: 'studioTabThumb', title: 'studioTabTitle', check: 'studioTabCheck', timer: 'studioTabTimer', tags: 'studioTabTags' };
+        Object.entries(map).forEach(([k, id]) => $(id).classList.toggle('hidden', k !== tab));
+        document.querySelectorAll('.studio-tab-btn').forEach(b => {
+          const active = b.dataset.studioTab === tab;
+          b.className = active
+            ? 'studio-tab-btn px-3 py-1.5 rounded-xl bg-accent-soft text-accent font-semibold border border-[var(--accent)] shrink-0'
+            : 'studio-tab-btn px-3 py-1.5 rounded-xl border border-line surface-elevated font-semibold shrink-0';
+        });
+        if (tab === 'thumb') drawThumbCanvas();
+        if (tab === 'title') updateTitleChecker();
+        if (tab === 'check') renderChecklist();
+        if (tab === 'tags') updateTagMixer();
+      }
+
+      $('openStudioBtn').addEventListener('click', () => openStudio('thumb'));
+      $('sidebarStudioBtn').addEventListener('click', () => openStudio('thumb'));
+      document.querySelectorAll('.studio-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchStudioTab(btn.dataset.studioTab));
+      });
+      $('thTextInput').addEventListener('input', drawThumbCanvas);
+      $('thSubInput').addEventListener('input', drawThumbCanvas);
+      $('thStyleSelect').addEventListener('change', drawThumbCanvas);
+      $('thRatio16').addEventListener('click', () => {
+        thumbRatio = '16:9';
+        $('thRatio16').className = 'flex-1 py-2 rounded-xl bg-accent-soft text-accent border border-[var(--accent)] text-xs font-semibold';
+        $('thRatio9').className = 'flex-1 py-2 rounded-xl border border-line surface-elevated text-xs font-semibold';
+        drawThumbCanvas();
+      });
+      $('thRatio9').addEventListener('click', () => {
+        thumbRatio = '9:16';
+        $('thRatio9').className = 'flex-1 py-2 rounded-xl bg-accent-soft text-accent border border-[var(--accent)] text-xs font-semibold';
+        $('thRatio16').className = 'flex-1 py-2 rounded-xl border border-line surface-elevated text-xs font-semibold';
+        drawThumbCanvas();
+      });
+      $('thDownloadBtn').addEventListener('click', () => {
+        drawThumbCanvas();
+        const link = document.createElement('a');
+        link.download = `thumbnail-${thumbRatio.replace(':', 'x')}.png`;
+        link.href = $('thumbCanvas').toDataURL('image/png');
+        link.click();
+        toast('Thumbnail PNG downloaded!');
+      });
+      $('titleCheckInput').addEventListener('input', updateTitleChecker);
+      $('clResetBtn').addEventListener('click', () => {
+        checklistState = [];
+        safeSetItem(CHECKLIST_STORAGE, JSON.stringify(checklistState));
+        renderChecklist();
+        toast('Checklist reset');
+      });
+
+      // --- Backup & Restore (Safe: excludes API key) ---
+      $('exportBackupBtn').addEventListener('click', () => {
+        const backup = {
+          app: 'Creator Saathi AI',
+          version: 6,
+          exportedAt: new Date().toISOString(),
+          lang: $('langSelect').value,
+          niche: $('nicheInput').value,
+          chats,
+          vault,
+          plannerItems,
+          checklistState,
+          goalData
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `creator-saathi-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast('Backup exported! 💾');
+      });
+
+      $('importBackupBtn').addEventListener('click', () => $('importBackupInput').click());
+      $('importBackupInput').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || '{}'));
+            if (Array.isArray(data.chats)) {
+              chats = data.chats.slice(0, 20);
+              safeSetItem(CHATS_STORAGE, JSON.stringify(chats));
+            }
+            if (Array.isArray(data.vault)) {
+              vault = data.vault.slice(0, 50);
+              safeSetItem(VAULT_STORAGE, JSON.stringify(vault));
+            }
+            if (Array.isArray(data.plannerItems)) {
+              plannerItems = data.plannerItems.slice(0, 100);
+              safeSetItem(PLANNER_STORAGE, JSON.stringify(plannerItems));
+            }
+            if (Array.isArray(data.checklistState)) {
+              checklistState = data.checklistState;
+              safeSetItem(CHECKLIST_STORAGE, JSON.stringify(checklistState));
+            }
+            if (typeof data.niche === 'string') {
+              $('nicheInput').value = data.niche;
+              safeSetItem(NICHE_STORAGE, data.niche);
+            }
+            if (typeof data.lang === 'string' && Array.from($('langSelect').options).some(o => o.value === data.lang)) {
+              $('langSelect').value = data.lang;
+              safeSetItem(LANG_STORAGE, data.lang);
+            }
+            renderHistory();
+            updateVaultBadges();
+            if (data.goalData && typeof data.goalData.count === 'number' && typeof data.goalData.target === 'number') {
+              goalData = data.goalData;
+              safeSetItem(GOAL_STORAGE, JSON.stringify(goalData));
+            }
+            updatePlannerBadges();
+            renderGoalWidget();
+            toast('Backup restored successfully! ✅');
+          } catch {
+            toast('Invalid backup JSON file.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // --- Shorts/Reels Recording Beat Timer ---
+      let timerTotalSec = 30;
+      let timerLeftSec = 30;
+      let timerRunning = false;
+      let timerInterval = null;
+      let timerSoundOn = true;
+      let lastBeat = '';
+
+      function playCueBeep(freq = 660, duration = 0.09) {
+        if (!timerSoundOn) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + duration);
+        } catch {
+          // ignore audio block
+        }
+      }
+
+      function renderShootTimer() {
+        const clamped = Math.max(0, timerLeftSec);
+        const mins = Math.floor(clamped / 60);
+        const secs = Math.floor(clamped % 60);
+        $('timerDisplay').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        const pct = timerTotalSec > 0 ? (clamped / timerTotalSec) * 100 : 0;
+        $('timerProgressBar').style.width = `${pct}%`;
+
+        const elapsed = timerTotalSec - clamped;
+        const badge = $('timerPhaseBadge');
+        const hint = $('timerPhaseHint');
+        let beat = 'value';
+        if (clamped <= 0) {
+          beat = 'done';
+          badge.textContent = '🎬 CUT! TIME UP';
+          badge.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400';
+          hint.textContent = 'Recording complete! Reset dabao agle take ke liye.';
+        } else if (elapsed < 3) {
+          beat = 'hook';
+          badge.textContent = '🎣 HOOK (First 3s)';
+          badge.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-400';
+          hint.textContent = 'Strong opening line bolo — viewer ko scroll karne se roko!';
+        } else if (clamped <= 5) {
+          beat = 'cta';
+          badge.textContent = '📢 CTA (Last 5s)';
+          badge.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-pink-500/15 text-pink-400';
+          hint.textContent = 'Clear CTA do: Follow, Save ya Comment!';
+        } else {
+          beat = 'value';
+          badge.textContent = '💡 MAIN VALUE';
+          badge.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-accent-soft text-accent';
+          hint.textContent = 'Fast, simple aur energetic rakho — zero fluff!';
+        }
+
+        if (timerRunning && lastBeat && lastBeat !== beat) {
+          playCueBeep(beat === 'done' ? 880 : beat === 'cta' ? 740 : 540, beat === 'done' ? 0.25 : 0.08);
+        }
+        lastBeat = beat;
+      }
+
+      function stopShootTimer() {
+        timerRunning = false;
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        const btn = $('timerStartBtn');
+        if (btn) btn.textContent = '▶ Start';
+      }
+
+      $('timerStartBtn').addEventListener('click', () => {
+        if (timerRunning) {
+          stopShootTimer();
+          return;
+        }
+        if (timerLeftSec <= 0) timerLeftSec = timerTotalSec;
+        timerRunning = true;
+        lastBeat = '';
+        $('timerStartBtn').textContent = '⏸ Pause';
+        playCueBeep(660, 0.07);
+        renderShootTimer();
+        timerInterval = setInterval(() => {
+          timerLeftSec = Math.max(0, timerLeftSec - 0.1);
+          renderShootTimer();
+          if (timerLeftSec <= 0) {
+            stopShootTimer();
+            toast('Cut! Recording time complete 🎬');
+          }
+        }, 100);
+      });
+
+      $('timerResetBtn').addEventListener('click', () => {
+        stopShootTimer();
+        timerLeftSec = timerTotalSec;
+        lastBeat = '';
+        renderShootTimer();
+      });
+
+      $('timerSoundBtn').addEventListener('click', () => {
+        timerSoundOn = !timerSoundOn;
+        $('timerSoundBtn').textContent = timerSoundOn ? '🔔 Cue: On' : '🔕 Cue: Off';
+      });
+
+      document.querySelectorAll('.timer-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopShootTimer();
+          timerTotalSec = Number(btn.dataset.timerSec) || 30;
+          timerLeftSec = timerTotalSec;
+          lastBeat = '';
+          document.querySelectorAll('.timer-preset-btn').forEach(b => {
+            b.className = 'timer-preset-btn px-3 py-1.5 rounded-full border border-line surface-elevated hover:border-[var(--accent)] font-semibold';
+          });
+          btn.className = 'timer-preset-btn px-3 py-1.5 rounded-full bg-accent-soft text-accent border border-[var(--accent)] font-semibold';
+          renderShootTimer();
+        });
+      });
+
+      // --- Weekly Upload Goal Tracker ---
+      let goalData = (() => {
+        try {
+          const raw = safeGetItem(GOAL_STORAGE, '');
+          const parsed = raw ? JSON.parse(raw) : null;
+          if (parsed && typeof parsed.count === 'number' && typeof parsed.target === 'number') return parsed;
+        } catch { /* ignore */ }
+        return { count: 0, target: 5 };
+      })();
+
+      function renderGoalWidget() {
+        const pct = goalData.target > 0 ? Math.min(100, Math.round((goalData.count / goalData.target) * 100)) : 0;
+        $('goalCountText').textContent = `${goalData.count} / ${goalData.target}`;
+        $('goalProgressBar').style.width = `${pct}%`;
+      }
+      function saveGoal() {
+        safeSetItem(GOAL_STORAGE, JSON.stringify(goalData));
+        renderGoalWidget();
+      }
+      $('goalPlusBtn').addEventListener('click', () => {
+        goalData.count += 1;
+        saveGoal();
+        if (goalData.count === goalData.target) toast('Weekly goal complete! Awesome! 🎉');
+        else toast(`Upload #${goalData.count} logged! 🚀`);
+      });
+      $('goalMinusBtn').addEventListener('click', () => {
+        goalData.count = Math.max(0, goalData.count - 1);
+        saveGoal();
+      });
+      $('goalResetBtn').addEventListener('click', () => {
+        goalData.count = 0;
+        saveGoal();
+        toast('Weekly goal reset');
+      });
+
+      // --- Instant Hashtag & Hook Mixer ---
+      let selectedHookStyle = 'curiosity';
+      const HOOK_TEMPLATES = {
+        curiosity: topic => `99% logon ko ${topic} ka yeh secret nahi pata! 👇`,
+        mistake: topic => `${topic} mein yeh 1 galti bilkul mat karna! ❌`,
+        list: topic => `3 simple ${topic} tips jo turant kaam karengi 💡`,
+        challenge: topic => `Sirf 30 seconds mein ${topic} samjho — ready? ⏱️`
+      };
+      const PLATFORM_TAGS = {
+        shorts: ['#shorts', '#youtubeshorts', '#ytshorts', '#viralshorts', '#hindishorts', '#learnontube'],
+        reels: ['#reels', '#reelsinstagram', '#reelsindia', '#explorepage', '#trendingreels', '#hindireels'],
+        long: ['#youtubeindia', '#tutorial', '#guide', '#tipsandtricks', '#explained', '#hindivideo']
+      };
+
+      function updateTagMixer() {
+        const rawTopic = ($('tagKeywordInput').value || $('nicheInput').value || 'creator tips').trim();
+        const plat = $('tagPlatformSelect').value;
+        const cleanWords = rawTopic.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
+        const customTags = [];
+        if (cleanWords.length) {
+          const joined = cleanWords.join('');
+          customTags.push(`#${joined}`);
+          cleanWords.forEach(w => {
+            if (w.length >= 3) customTags.push(`#${w}`);
+          });
+        }
+        const allTags = Array.from(new Set([...customTags, ...(PLATFORM_TAGS[plat] || PLATFORM_TAGS.shorts)])).slice(0, 10);
+        const hookFn = HOOK_TEMPLATES[selectedHookStyle] || HOOK_TEMPLATES.curiosity;
+        const out = `${hookFn(rawTopic)}\n\nComment karke batao aapko kaunsa point best laga!\n\n${allTags.join(' ')}`;
+        $('tagOutputBox').value = out;
+        $('tagCountBadge').textContent = `${allTags.length} tags`;
+      }
+
+      $('tagKeywordInput').addEventListener('input', updateTagMixer);
+      $('tagPlatformSelect').addEventListener('change', updateTagMixer);
+      document.querySelectorAll('.hook-style-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedHookStyle = btn.dataset.hookStyle;
+          document.querySelectorAll('.hook-style-btn').forEach(b => {
+            b.className = 'hook-style-btn px-2.5 py-1 rounded-full border border-line surface-elevated font-semibold';
+          });
+          btn.className = 'hook-style-btn px-2.5 py-1 rounded-full bg-accent-soft text-accent border border-[var(--accent)] font-semibold';
+          updateTagMixer();
+        });
+      });
+      $('copyTagsBtn').addEventListener('click', () => copyText($('tagOutputBox').value));
+      $('askAiTagsBtn').addEventListener('click', () => {
+        const topic = ($('tagKeywordInput').value || $('nicheInput').value || 'my next video').trim();
+        const plat = $('tagPlatformSelect').value;
+        closeModal('studioModal');
+        sendMessage(`Topic "${topic}" (${plat}) ke liye 3 ultra-catchy captions aur 12 high-relevance hashtags do.`);
+      });
+
+      // --- Init ---
+      if (window.marked) window.marked.setOptions({ breaks: true });
+      renderHistory();
+      updateVaultBadges();
+      updatePlannerBadges();
+      renderGoalWidget();
+      checkServerHealth();
+    })();
+  </script>
+</body>
+</html>
